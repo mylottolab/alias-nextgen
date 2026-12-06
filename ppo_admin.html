@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>폰플러스원 관리</title>
+<!-- 📱 2026-12-06 폰플러스원 관리 — 요금제 가입 · 결제 · 선물 · 보충권 (읽기) + 시험 · 보상용 요금제 켜기
+     부름 서버 · phoneplusone/sql/ppo_13_admin.sql 의 admin_ppo_report, ppo_01_plans.sql 의 weave_ppo_set -->
+<script src="alias_config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="alias_common.js"></script>
+<style>
+:root{ --bg:#F4F6F8; --card:#fff; --ink:#16212E; --soft:#5A6878; --line:#DDE3EA; --acc:#2B4FD8; --bad:#B4412F; --ok:#1F8A4C; }
+*{ box-sizing:border-box; } [hidden]{ display:none !important; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size:14px; }
+header{ background:var(--acc); color:#fff; padding:12px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+header h1{ margin:0; font-size:17px; } header .who{ margin-left:auto; font-size:12.5px; opacity:.85; }
+header button, header input{ background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:6px 10px; font-size:12.5px; }
+header input{ color-scheme:dark; }
+main{ max-width:1300px; margin:0 auto; padding:14px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; margin-bottom:14px; }
+.card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.card .k{ font-size:12px; color:var(--soft); } .card .v{ font-size:22px; font-weight:800; margin:2px 0; } .card .s{ font-size:12px; color:var(--soft); }
+.plans{ display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin-bottom:14px; }
+.plan{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+.plan b{ font-size:15px; } .plan .n{ font-size:20px; font-weight:800; color:var(--acc); }
+h2{ font-size:15px; margin:18px 0 8px; }
+.bar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+.bar input, .bar select{ border:1px solid var(--line); border-radius:8px; padding:7px 9px; font:inherit; background:#fff; }
+.bar button{ border:none; background:var(--acc); color:#fff; border-radius:8px; padding:8px 13px; font-weight:800; cursor:pointer; }
+.tbl{ overflow:auto; background:#fff; border:1px solid var(--line); border-radius:12px; max-height:640px; }
+table{ border-collapse:collapse; width:100%; } th,td{ padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; } th{ background:#E9EEFC; font-size:12.5px; position:sticky; top:0; }
+.tag{ display:inline-block; border-radius:20px; padding:1px 8px; font-size:11.5px; font-weight:800; }
+.t-on{ background:#E3F4EA; color:var(--ok); } .t-off{ background:#EEF1F4; color:var(--soft); } .t-warn{ background:#FFF3D6; color:#9A6400; } .t-bad{ background:#FBEAE6; color:var(--bad); }
+.small{ font-size:12px; color:var(--soft); }
+.err{ display:none; background:#FBEAE6; color:var(--bad); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+.okm{ display:none; background:#E3F4EA; color:var(--ok); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+#login{ position:fixed; inset:0; background:rgba(22,33,46,.55); display:none; align-items:center; justify-content:center; z-index:10; }
+#login .box{ background:#fff; border-radius:16px; padding:22px; width:min(360px,92vw); display:flex; flex-direction:column; gap:10px; }
+#login button{ background:var(--acc); color:#fff; border:none; border-radius:8px; padding:11px; font-weight:800; cursor:pointer; }
+details{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:14px; }
+summary{ font-weight:800; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><b style="font-size:17px">폰플러스원 관리</b><div class="small">부름 관리자 계정으로 로그인해 주세요(부름 · 와파 관리 화면과 같은 계정).</div><button type="button" id="lGo">로그인하러 가기</button></div></div>
+<header><h1>📱 폰플러스원 관리</h1><input type="date" id="from"> ~ <input type="date" id="to"><button type="button" id="go">조회</button><span class="who" id="who"></span><button type="button" id="logout">로그아웃</button></header>
+<main>
+<div class="err" id="err"></div>
+<div class="okm" id="okm"></div>
+<div class="cards" id="cards"></div>
+<h2>📶 지금 쓰고 있는 요금제</h2>
+<div class="plans" id="plans"></div>
+<div class="cards" id="cards2"></div>
+<h2>📅 날짜별 결제</h2>
+<div class="tbl" style="max-height:300px"><table><thead><tr><th>날짜</th><th>요금제 결제</th><th>보충권 · 번호</th><th>선물 주문</th><th>금액(환불 뺀)</th></tr></thead><tbody id="daily"></tbody></table></div>
+<h2>👥 요금제 가입자 (최근 500명)</h2>
+<div class="bar"><input id="q" placeholder="아이디 찾기"><label class="small"><input type="checkbox" id="onlyLive" checked> 지금 쓰는 분만</label><select id="planF"><option value="">모든 요금제</option></select><span class="small" id="cnt"></span></div>
+<div class="tbl"><table><thead><tr><th>아이디</th><th>요금제</th><th>결제한 곳</th><th>자동 갱신</th><th>쓸 수 있는 끝날</th><th>덤</th><th>남은 보충권</th><th>바뀐 날</th></tr></thead><tbody id="mem"></tbody></table></div>
+<h2>💳 결제 (기간 안, 최근 300건)</h2>
+<div class="tbl" style="max-height:400px"><table><thead><tr><th>일시</th><th>아이디</th><th>상품</th><th>결제한 곳</th><th>개수</th><th>금액</th></tr></thead><tbody id="pays"></tbody></table></div>
+<details><summary>🎁 시험 · 보상용 요금제 켜기</summary>
+  <p class="small">결제 없이 요금제를 켭니다(예: 심사용 계정, 장애 보상). 기록에 남고 매출에는 잡히지 않습니다. 이미 스토어 구독 중인 분에게 쓰면 그 구독 상태를 덮어쓰니 조심해 주세요.</p>
+  <div class="bar"><input id="sQ" placeholder="아이디 또는 이메일"><select id="sPlan"></select><input id="sDays" type="number" min="1" max="400" value="30" style="width:80px"> 일 <input id="sNote" placeholder="이유 (꼭 적기)" style="min-width:220px"><button type="button" id="sGo">켜기</button></div>
+</details>
+<p class="small">· 금액은 결제 기록의 상품 값(상품표 기준 · 스토어 수수료 빼기 전)입니다. 매출 센터의 「폰플러스원」 줄과 같은 숫자입니다.<br>· 구독 해지 · 환불은 Google Play Console · App Store Connect 에서 합니다. 웹 결제 환불은 결제 화면에서 합니다.</p>
+</main>
+<script>
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const kst = (t, n) => t ? new Date(new Date(t).getTime() + 9 * 3600e3).toISOString().slice(0, n || 10).replace('T', ' ') : '';
+const won = (n) => Math.round(Number(n || 0)).toLocaleString('ko-KR') + '원';
+const id = (e) => { const loc = String(e || '').split('@')[0]; try { return decodeURIComponent(loc); } catch (x) { return loc; } };
+const SRC = { google: '구글', apple: '애플', web: '웹', pg: '웹(카드)', gift: '선물', admin: '관리자' };
+const METER = { voice: '음성', video: '영상', notify: '동시통보', onetime: '1회용' };
+const PX = { voice300:'음성 300분', video100:'영상 100분', interp30:'AI 통역 30분', interp60:'AI 통역 60분', storage10:'저장 10GB', notify1000:'동시통보 1000명', onetime10:'1회용 번호 10개',
+  num_extra:'번호 하나 더', num_silver:'번호 실버', num_gold:'번호 골드', num_premium:'번호 프리미엄', num_transfer:'번호 명의 이전' };
+let D = null, PLAN = {};
+function sku(p){
+  const gift = /^gift:/.test(p); p = String(p || '').replace(/^gift:/, '');
+  const m = p.match(/^ppo_([a-z]+)_(m|y|gift1)$/);
+  const t = m && PLAN[m[1]] ? PLAN[m[1]] + (m[2] === 'y' ? ' 1년' : m[2] === 'm' ? ' 1개월' : ' 선물 1개월') : (PX[p.replace(/^ppo_/, '')] || p);
+  return t + (gift ? ' 🎁' : '');
+}
+function err(t){ el('err').textContent = t; el('err').style.display = t ? 'block' : 'none'; }
+function okm(t){ el('okm').textContent = t; el('okm').style.display = t ? 'block' : 'none'; }
+async function load(){
+  err('');
+  const r = await AL.sb.rpc('admin_ppo_report', { p_from: el('from').value || null, p_to: el('to').value || null });
+  if (r.error) return err(/not_admin/.test(r.error.message) ? '관리자 권한이 없는 계정입니다.' : /admin_ppo_report|function|PGRST202/.test(r.error.message + r.error.code) ? '서버에 폰플러스원 관리 함수가 아직 없습니다. ppo_13_admin.sql 을 부름 서버에서 Run 해 주세요.' : r.error.message);
+  D = r.data; el('from').value = D.from; el('to').value = D.to;
+  PLAN = {}; (D.plans || []).forEach((p) => { PLAN[p.code] = p.name; });
+  if (!el('sPlan').options.length) {
+    el('sPlan').innerHTML = (D.plans || []).map((p) => '<option value="' + esc(p.code) + '">' + esc(p.name) + '</option>').join('');
+    el('planF').innerHTML += (D.plans || []).map((p) => '<option value="' + esc(p.code) + '">' + esc(p.name) + '</option>').join('');
+  }
+  paint();
+}
+function paint(){
+  const t = D.totals;
+  const c = [['쓰고 있는 분', t.live + '명', '자동 갱신 끔 ' + t.renew_off + '명 · 지금까지 ' + t.ever + '명'],
+    ['기간 매출', won(t.krw), '결제 ' + t.pays + '건' + (t.refunds ? ' · 환불 ' + t.refunds + '건' : '') + ' (' + D.from + ' ~ ' + D.to + ')'],
+    ['기간 새 구독', t.new + '명', '처음 요금제를 산 분'],
+    ['선물 주문', t.gifts + '건', '상품권 등록 ' + t.redeemed + '건']];
+  el('cards').innerHTML = c.map((x) => '<div class="card"><div class="k">' + esc(x[0]) + '</div><div class="v">' + esc(x[1]) + '</div><div class="s">' + esc(x[2]) + '</div></div>').join('');
+  el('plans').innerHTML = (D.plans || []).map((p) => '<div class="plan"><b>' + esc(p.name) + '</b> <span class="small">' + won(p.price) + '/월</span><div class="n">' + p.live + '명</div></div>').join('');
+  el('cards2').innerHTML = '<div class="card"><div class="k">결제한 곳 (쓰는 분)</div><div class="s" style="font-size:13px;color:var(--ink)">' + (Object.entries(D.by_source || {}).map(([k, v]) => (SRC[k] || k) + ' ' + v + '명').join(' · ') || '없음') + '</div></div>' +
+    '<div class="card" style="grid-column:span 2"><div class="k">기간 상품별</div><div class="s" style="font-size:13px;color:var(--ink)">' + ((D.by_sku || []).map((x) => esc(sku(x.sku)) + ' ' + x.n + '건 · ' + won(x.krw)).join('<br>') || '없음') + '</div></div>';
+  el('daily').innerHTML = (D.daily || []).length ? D.daily.map((x) => '<tr><td>' + esc(String(x.day).slice(0, 10)) + '</td><td>' + x.subs + '</td><td>' + x.topups + '</td><td>' + x.gifts + '</td><td>' + won(x.krw) + '</td></tr>').join('') : '<tr><td colspan="5" class="small">이 기간 결제가 없습니다.</td></tr>';
+  paintMem();
+  el('pays').innerHTML = (D.pay_list || []).length ? D.pay_list.map((p) => '<tr><td>' + kst(p.at, 16) + '</td><td>' + esc(p.login ? id(p.login) : '—') + '</td><td>' + esc(sku(p.sku)) + (p.st === 'refunded' ? ' <span class="tag t-bad">환불</span>' : '') + '</td><td>' + (SRC[p.channel] || esc(p.channel)) + '</td><td>' + p.qty + '</td><td>' + won(p.krw) + '</td></tr>').join('') : '<tr><td colspan="6" class="small">이 기간 결제가 없습니다.</td></tr>';
+  try { if (parent !== window) parent.postMessage({ type: 'weave_ppo', live: t.live, krw: t.krw }, 'https://aliascall.com'); } catch (x) {}
+}
+function paintMem(){
+  const q = el('q').value.trim().toLowerCase(), only = el('onlyLive').checked, pf = el('planF').value;
+  const live = (m) => new Date(m.ends) > new Date();
+  const rows = (D.members || []).filter((m) => (!only || live(m)) && (!pf || m.plan === pf) && (!q || id(m.login).toLowerCase().includes(q)));
+  el('cnt').textContent = rows.length + '명';
+  el('mem').innerHTML = rows.map((m) => '<tr><td>' + esc(id(m.login)) + '</td><td><span class="tag ' + (live(m) ? 't-on' : 't-off') + '">' + esc(PLAN[m.plan] || m.plan) + '</span></td>' +
+    '<td>' + (SRC[m.source] || esc(m.source)) + '</td><td>' + (m.renew ? '켬' : '<span class="tag t-warn">끔</span>') + '</td><td>' + kst(m.ends) + '</td><td>' + (m.bonus_months ? m.bonus_months + '개월' : '') + '</td>' +
+    '<td>' + Object.entries(m.topup || {}).map(([k, v]) => (METER[k] || k) + ' ' + v).join(' · ') + '</td><td>' + kst(m.updated_at) + '</td></tr>').join('') || '<tr><td colspan="8" class="small">없습니다.</td></tr>';
+}
+el('q').oninput = paintMem; el('onlyLive').onchange = paintMem; el('planF').onchange = paintMem; el('go').onclick = load;
+el('sGo').onclick = async () => {
+  okm(''); err('');
+  const q = el('sQ').value.trim(), note = el('sNote').value.trim(), days = +el('sDays').value || 0;
+  if (!q || !note || days < 1) return err('아이디 · 날수 · 이유를 모두 넣어 주세요.');
+  const r = await AL.sb.rpc('weave_ppo_set', { p_q: q, p_plan: el('sPlan').value, p_days: days, p_note: note });
+  if (r.error) return err(r.error.message);
+  if (!r.data || !r.data.ok) return err({ no_user: '그 아이디를 찾지 못했습니다.', no_plan: '요금제를 찾지 못했습니다.', need_note: '이유를 적어 주세요.' }[r.data && r.data.error] || '켜지 못했습니다.');
+  okm(q + ' 님에게 ' + (PLAN[r.data.plan] || r.data.plan) + ' ' + r.data.days + '일을 켰습니다.'); el('sNote').value = ''; load();
+};
+el('lGo').onclick = () => { location.href = 'alias_auth.html?next=' + encodeURIComponent('ppo_admin.html'); };
+el('logout').onclick = async () => { await AL.sb.auth.signOut(); location.reload(); };
+(async function(){
+  if (!window.AL || !AL.sb) return err('alias_common.js 를 읽지 못했습니다.');
+  const { data: { session } } = await AL.sb.auth.getSession();
+  if (!session) { el('login').style.display = 'flex'; return; }
+  el('who').textContent = id(session.user.email); load();
+})();
+</script>
+</body>
+</html>
