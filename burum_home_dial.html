@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261205t"></script>
-<script src="dialhome.js?v=20261123c"></script>
+<script src="alias_common.js?v=20261208a"></script>
+<script src="dialhome.js?v=20261208a"></script>
 <style>
 /* ☎ 부름 다이얼 첫 화면 (2026-11-22) — 다이얼 모양 · 돌리기는 dialhome.js(와파 · 부름 · 누름 · 바로너 공용)
    예전 첫 화면(연락처)이 알려 주던 것: 새 문자(1번 배지) · 받은 연결 요청(4번 배지) · 임시연락처 새 문자(5번 배지) · 이용권 남은 날 */
@@ -80,7 +80,7 @@
     '8': { ico:'🔘', t:T('누름', 'Nureum'), d:T('1:1 핫라인 · 가족과 아이콘 하나로', '1:1 hotline for family'), url:'nureum.html?list=1',
            info:T('정한 한 사람에게 바탕화면 아이콘 하나로 바로 전화하는 1:1 핫라인입니다.', 'A 1:1 hotline: one home-screen icon calls one person.'),
            steps:[T('새 라인을 만들고 상대 이름을 정하세요', 'Make a line and name the person'), T('QR이나 코드로 짝을 맺으세요', 'Pair with a QR or code'), T('바탕화면 아이콘을 누르면 바로 전화', 'Tap the home-screen icon to call')] },
-    '9': { ico:'👤', t:T('MyPage', 'My page'), d:b.plan || T('별칭 · 이용권 · 모양 · 알림', 'Aliases, plan, look, alerts'), url:'alias_me.html', need:!!b.planNeed,
+    '9': { ico:'👤', t:T('내 정보', 'My page'), d:b.plan || T('별칭 · 이용권 · 모양 · 알림', 'Aliases, plan, look, alerts'), url:'alias_me.html', need:!!b.planNeed,
            info:T('내 별칭과 사진, 이용권 · 저장 공간, 모양 · 글씨 · 알림 · 언어를 정합니다.', 'Your aliases and photos, plan and storage, look, text size, alerts and language.'),
            steps:[T('별칭마다 이름 · 사진을 정하세요', 'Set a name and photo per alias'), T('이용권 남은 날을 보고 연장하세요', 'Check plan days left and extend'), T('모양 · 글씨 크기 · 알림을 내 마음대로', 'Adjust look, text size and alerts')] },
     '0': { ico:'🙋', t:T('고객센터', 'Help desk'), d:T('자주 묻는 질문 · 1:1 문의', 'FAQ and 1:1 questions'), url:'support.html',
@@ -115,7 +115,7 @@
     var tb = document.getElementById('trybar'); tb.hidden = false; tb.textContent = T('시험 중 — 이 폰만 다이얼 첫 화면입니다', 'Preview — dial home on this phone only'); } } catch (e) {}
 })();
 </script>
-<script src="whatsnew.js?v=20261127a" data-app="burum" data-after=".bhead" defer></script>
+<script src="whatsnew.js?v=20261208a" data-app="burum" data-after=".bhead" defer></script>
 <script>/* ⇆ 2026-11-24 갈림길 첫 화면이 켜져 있으면 위쪽에 [⇆ 부름 · 누름] — 다른 쪽으로 넘어가거나 처음 화면 바꾸기 */
 (function(){ if (!window.BURUM_SPLIT) return; var en = window.AL && AL.lang === 'en';
   var a = document.createElement('a'); a.href = 'burum_home_split.html'; a.id = 'splitPill';

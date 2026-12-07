@@ -95,8 +95,8 @@ AL.STR = {
 
   /* 통화기록 */
   callsTitle:  { kr:'통화기록', en:'Calls' },
-  callsEmpty:  { kr:'아직 통화가 없습니다.\n통화 기능은 다음 단계에서 붙습니다.',
-                 en:'No calls yet.\nCalling arrives in the next step.' },
+  callsEmpty:  { kr:'아직 통화가 없습니다.\n연락처에서 사람을 눌러 전화를 걸어 보세요.',
+                 en:'No calls yet.\nTap someone in Contacts to call them.' },
   /* 나 */
   meTitle:     { kr:'나 ⚙️ 설정', en:'You ⚙️ Settings' },
   meAliases:   { kr:'내 별칭', en:'Your aliases' },
@@ -413,8 +413,8 @@ AL.STR = {
   clMissed:   { kr:'부재중', en:'Missed' },
   clDur:      { kr:'{n}', en:'{n}' },
   clByFace:   { kr:'별칭별로 묶기', en:'Group by alias' },
-  clSoonNote: { kr:'통화는 앱이 켜져 있을 때만 받을 수 있습니다.\n잠금화면 수신은 앱으로 만들 때 붙습니다.',
-                en:'Calls only ring while the app is open.\nLock-screen ringing comes with the native app.' },
+  clSoonNote: { kr:'휴대폰 앱에서는 잠금화면에서도 전화를 받을 수 있어요.\n알림을 허락해 두세요.',
+                en:'In the phone app, calls ring on the lock screen too.\nPlease allow notifications.' },
 
   /* 메뉴판 — 이 관계에서 무엇을 쓸지 */
   mnTitle:    { kr:'이 대화방에서 쓸 것', en:'Features here' },
@@ -4711,15 +4711,22 @@ AL.topBar = async function(){
       AL.requestBadge();
     }
 
-    /* 🔴 2026-10-05 — [❓ 사용법] 사용설명서(한국어 · 영어) */
-    bar.appendChild(mk(en ? '❓ Guide' : '❓ 사용법', function(){
+    /* 🔴 2026-10-05 — [❓ 사용법] 사용설명서(한국어 · 영어)
+       🔴 2026-12-08 계정 단추가 붙는 화면에서는 「☰ 메뉴」 안으로 (위쪽이 세 줄이던 것을 한 줄로) */
+    var menuMode = wantAcct && !acctOnly && page !== 'alias_phone.html';
+    if (!menuMode) bar.appendChild(mk(en ? '❓ Guide' : '❓ 사용법', function(){
       location.href = 'burum_guide.html?lang=' + (en ? 'en' : 'ko');
     }));
 
     }   // !acctOnly
 
     /* 연락처 · 통화 기록 · 나 — MyPage · 로그인/로그아웃 (2026-10-01) · 2026-10-19 대화 · 전화번호부 · 부름번호 · 동시통보에도 */
-    if (wantAcct) {
+    if (wantAcct && menuMode) {
+      var sessM = null; try { sessM = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
+      var mb = mk(en ? '☰ Menu' : '☰ 메뉴', function(){ AL.topMenu(sessM); });
+      mb.id = 'alTopMenuBtn';
+      bar.appendChild(mb);
+    } else if (wantAcct) {
       var sess = null; try { sess = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
       /* 지금 들어와 있는 닉네임 — 아이디를 여러 개 쓰는 분이 헷갈리지 않게 */
       if (sess && sess.user && sess.user.email) {
@@ -4731,7 +4738,7 @@ AL.topBar = async function(){
           bar.insertBefore(tag, bar.firstChild);
         } catch (e) {}
       }
-      if (sess) bar.appendChild(mk('👤 MyPage', function(){ AL.openMyPage(); }));
+      if (sess) bar.appendChild(mk(en ? '👤 MyPage' : '👤 내 정보', function(){ AL.openMyPage(); }));
       /* 🔴 2026-11-01 — 누름으로 돌아가기 (누름만 쓰다가 부름에 온 분도 길을 잃지 않게) */
       /* 🔴 2026-11-24 [📌 누름] → 주황 [누름 사용하러 가기], 로그아웃 바로 왼쪽에 붙여서(한 줄) */
       var acct = document.createElement('div');
@@ -4786,6 +4793,39 @@ AL.topBar = async function(){
   } catch (e) { console.warn('[topbar]', e); }
 };
 
+/* 🔴 2026-12-08 「☰ 메뉴」 — 로그인 이름 · 사용법 · 내 정보 · 누름으로 가기 · 로그아웃 */
+AL.topMenu = function(sess){
+  var en = AL.lang === 'en', page = (location.pathname.split('/').pop() || '').toLowerCase();
+  var old = document.getElementById('alTopMenu'); if (old) { old.remove(); var ob = document.getElementById('alTopMenuBg'); if (ob) ob.remove(); return; }
+  var light = document.documentElement.getAttribute('data-mode') === 'light';
+  var bg = document.createElement('div'); bg.id = 'alTopMenuBg'; bg.style.cssText = 'position:fixed;inset:0;z-index:9980;background:rgba(0,0,0,.25)';
+  var m = document.createElement('div'); m.id = 'alTopMenu'; m.setAttribute('role', 'menu');
+  var btn = document.getElementById('alTopMenuBtn'), r = btn ? btn.getBoundingClientRect() : { bottom: 60, right: innerWidth - 12 };
+  m.style.cssText = 'position:fixed;z-index:9981;top:' + Math.round(r.bottom + 6) + 'px;right:' + Math.max(10, Math.round(innerWidth - r.right)) + 'px;min-width:220px;max-width:calc(100vw - 20px);' +
+    'border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 34px rgba(0,0,0,.35);' +
+    (light ? 'background:#fff;color:#1A2230;border:1px solid #DCE3EC' : 'background:#1B2430;color:#E6EDF6;border:1px solid #2E3B4C');
+  function close(){ bg.remove(); m.remove(); }
+  bg.addEventListener('click', close);
+  function item(text, fn, extra){
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = text;
+    b.style.cssText = 'appearance:none;-webkit-appearance:none;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:15px;font-weight:700;padding:12px 12px;border-radius:10px;cursor:pointer;width:100%' + (extra || '');
+    b.addEventListener('click', function(){ close(); fn(); }); m.appendChild(b); return b;
+  }
+  if (sess && sess.user && sess.user.email) {
+    var tg = document.createElement('div'); tg.style.cssText = 'font-size:12.5px;opacity:.7;padding:6px 12px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    try { tg.textContent = (en ? 'Signed in: ' : '로그인: ') + decodeURIComponent(String(sess.user.email).split('@')[0]); } catch (e) {}
+    m.appendChild(tg);
+  }
+  item(en ? '❓ Guide' : '❓ 사용법', function(){ location.href = 'burum_guide.html?lang=' + (en ? 'en' : 'ko'); });
+  if (sess) item(en ? '👤 My page' : '👤 내 정보 (이용권 · 저장 공간)', function(){ AL.openMyPage(); });
+  if (sess) item(en ? '📌 Use Nureum' : '📌 누름 사용하러 가기', function(){ var d = 'nureum.html'; try { if (localStorage.getItem('burum_home_active') === '1') d = 'nureum_home_dial.html'; } catch (e) {} location.href = d; }, ';color:#F06A35');
+  item(sess ? (en ? 'Log out' : '로그아웃') : (en ? 'Log in' : '로그인'), function(){
+    if (sess) { if (confirm(AL.t('outAsk'))) AL.signOut(); }
+    else location.href = 'alias_auth.html?next=' + encodeURIComponent(page + location.search);
+  }, ';opacity:.85');
+  document.body.appendChild(bg); document.body.appendChild(m);
+};
+
 AL.openMyPage = async function(){
   var en = AL.lang === 'en';
   var old = document.getElementById('alMyBg'); if (old) old.remove();
@@ -4794,7 +4834,7 @@ AL.openMyPage = async function(){
   var box = document.createElement('div');
   box.style.cssText = 'width:100%;max-width:520px;background:#1B2430;color:#DDE5F0;border-radius:18px 18px 0 0;' +
     'padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto;font-size:14.5px;line-height:1.6';
-  box.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:12px">👤 MyPage</div>' +
+  box.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:12px">' + (en ? '👤 My page' : '👤 내 정보') + '</div>' +
     '<div id="alMyBody" style="opacity:.8">' + (en ? 'Loading…' : '불러오는 중…') + '</div>';
   bg.appendChild(box); document.body.appendChild(bg);
   bg.addEventListener('click', function(e){ if (e.target === bg) bg.remove(); });
