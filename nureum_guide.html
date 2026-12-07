@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E4572E">
+<title>누름 사용설명서</title>
+<style>
+:root{ --bg:#F4F6F9; --card:#fff; --ink:#16202B; --soft:#55606E; --line:#DCE3EA; --accent:#E4572E; --navy:#E4572E; --tint:#FDECE6; --warn:#FFF4E0; --warnInk:#8A5A12; }
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B111B; --card:#151E2B; --ink:#E2E8F0; --soft:#9AA8B8; --line:#273445; --accent:#FF8A6B; --navy:#1A1F2B; --tint:#2E1A14; --warn:#2E2614; --warnInk:#F2C94C; }
+}
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.75; word-break:keep-all; }
+.bar{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:10px; padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); background:var(--navy); color:#fff; }
+.bar a{ color:#fff; text-decoration:none; font-weight:800; font-size:15px; background:rgba(255,255,255,.14); border-radius:10px; padding:6px 12px; }
+.bar b{ font-size:16px; }
+.wrap{ max-width:720px; margin:0 auto; padding:16px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 60px) max(16px, env(safe-area-inset-left)); }
+h1{ font-size:24px; margin:6px 0 4px; }
+.lede{ color:var(--soft); font-size:14.5px; margin:0 0 16px; }
+.toc{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin-bottom:18px; }
+.toc b{ display:block; margin-bottom:6px; font-size:14px; }
+.toc a{ display:inline-block; margin:3px 10px 3px 0; color:var(--accent); text-decoration:none; font-size:13.5px; font-weight:700; }
+section{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 10px; margin-bottom:14px; scroll-margin-top:64px; }
+h2{ font-size:18px; margin:0 0 10px; }
+h3{ font-size:15px; margin:14px 0 4px; }
+p{ margin:0 0 10px; font-size:14.5px; }
+ol,ul{ margin:0 0 10px; padding-left:22px; font-size:14.5px; }
+li{ margin-bottom:5px; }
+.tip{ background:var(--tint); border-radius:12px; padding:10px 13px; font-size:13.5px; margin:8px 0 12px; }
+.warn{ background:var(--warn); color:var(--warnInk); border-radius:12px; padding:10px 13px; font-size:13.5px; margin:8px 0 12px; font-weight:600; }
+.k{ display:inline-block; background:var(--tint); border-radius:6px; padding:0 6px; font-weight:700; font-size:13.5px; }
+.foot{ text-align:center; color:var(--soft); font-size:12.5px; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="bar"><a href="nureum.html">‹ 누름</a><b>📘 누름 사용설명서</b></div>
+<div class="wrap">
+
+<h1>📘 누름 사용설명서</h1>
+<p class="lede">누름은 <b>정한 한 사람과 바로 통하는 나만의 라인</b>입니다. 엄마 · 아이 · 어르신처럼 소중한 한 사람과 짝을 맺으면, 바탕화면 아이콘 하나만 눌러 전화 · 영상 · 문자 · 사진을 주고받습니다. 서로 전화번호는 보이지 않아요. 누름은 부름 앱 안에 들어 있습니다.</p>
+
+<nav class="toc"><b>차례</b>
+  <a href="#s1">1. 이렇게 씁니다</a><a href="#s2">2. 시작하기</a><a href="#s3">3. 새 라인 만들기</a><a href="#s4">4. 짝 맺기 (받는 쪽)</a>
+  <a href="#s5">5. 바탕화면 아이콘</a><a href="#s6">6. 라인 화면</a><a href="#s7">7. 꾸미기 · 설정</a><a href="#s8">8. QR 카드</a>
+  <a href="#s9">9. 이용권 · 용량</a><a href="#s10">10. 🆘 안심 긴급</a><a href="#s11">11. 첫 화면 · 다이얼</a><a href="#s12">12. 계정 지키기</a><a href="#s13">13. 문제 해결</a>
+</nav>
+
+<section id="s1"><h2>1. 이렇게 씁니다</h2>
+  <ol>
+    <li><b>만드는 사람</b>(예: 자녀)이 누름에서 「＋ 새 라인 만들기」 → 짝 맺기 코드 · QR이 나옵니다.</li>
+    <li><b>상대</b>(예: 부모님)가 자기 휴대폰의 부름 앱에서 그 QR을 찍거나 코드를 넣으면 연결됩니다.</li>
+    <li>서로 바탕화면에 아이콘을 놓으면, 다음부터는 <b>아이콘만 누르면</b> 그 사람 화면이 열리고 큰 [전화하기]로 바로 겁니다.</li>
+  </ol>
+  <div class="tip">💡 요금은 <b>라인을 만든 사람</b>이 냅니다. 짝을 맺은 상대는 내지 않아요.</div>
+</section>
+
+<section id="s2"><h2>2. 시작하기</h2>
+  <ul>
+    <li>안드로이드는 Play 스토어, 아이폰은 App Store에서 <b>"부름"</b>을 설치합니다.</li>
+    <li>가입 없이 바로 시작할 수 있어요. 이때 계정은 이 휴대폰에만 있으니, 나중에 「계정 지키기」를 해 두세요 (<a href="#s12">12장</a>).</li>
+    <li>알림 · 마이크 · 카메라를 묻으면 모두 <b>허용</b>해 주세요. 알림이 꺼져 있으면 전화가 와도 울리지 않습니다.</li>
+  </ul>
+</section>
+
+<section id="s3"><h2>3. 새 라인 만들기 (만드는 쪽)</h2>
+  <ol>
+    <li>첫 화면 <span class="k">＋ 새 라인 만들기</span>.</li>
+    <li><b>누구와 쓰시나요?</b> — 내 휴대폰에 보일 이름(예: 엄마). 색과 <b>아이콘 글자</b>(한 글자, 비우면 이름 첫 글자)를 고릅니다. 바탕화면 아이콘이 이 모양으로 생겨요.</li>
+    <li><b>상대에게 보일 내 이름</b>을 적고 <span class="k">라인 만들고 짝 맺기 코드 받기</span>.</li>
+    <li>QR과 코드가 나옵니다. 옆에 있으면 상대 휴대폰으로 QR을 찍게 하고, 떨어져 있으면 <span class="k">카톡 · 문자로 보내기</span> 또는 <span class="k">코드 복사</span>.</li>
+    <li>상대가 코드를 넣으면 화면이 저절로 「연결됐어요!」로 바뀝니다. 이어서 <span class="k">이용권 고르기</span> · <span class="k">바탕화면에 아이콘 놓기</span>.</li>
+  </ol>
+  <ul>
+    <li>코드는 정해진 시간이 지나면 끝나고 한 번만 쓸 수 있어요. 시간이 지나면 <span class="k">새 코드 받기</span>.</li>
+    <li>어르신 휴대폰을 대신 설정해 드릴 때는 <span class="k">옆에 계신가요? 상대 폰 대신 설정해 주기</span>를 누르면 순서대로 안내합니다.</li>
+  </ul>
+</section>
+
+<section id="s4"><h2>4. 짝 맺기 (받는 쪽)</h2>
+  <ol>
+    <li>부름 앱 첫 화면의 <span class="k">받은 코드 · QR로 짝 맺기</span>.</li>
+    <li><span class="k">QR 찍기</span>로 상대 화면의 QR을 찍거나, 받은 코드를 넣습니다(<span class="k">복사해 둔 코드 붙여넣기</span>).</li>
+    <li>「○○님이 연결하자고 해요」가 나오면 <b>이 분을 뭐라고 부를지</b> 적고 연결합니다.</li>
+    <li>「연결됐어요!」 → <span class="k">바탕화면에 아이콘 놓기</span>.</li>
+  </ol>
+  <div class="tip">💡 링크로 받았는데 앱이 없으면 <span class="k">부름 앱 설치하고 연결</span>을 누르세요. 코드를 복사해 두고 설치 화면으로 갑니다. 설치 뒤 앱을 열어 [복사해 둔 코드 붙여넣기]만 누르면 됩니다.</div>
+</section>
+
+<section id="s5"><h2>5. 바탕화면 아이콘</h2>
+  <ul>
+    <li>라인마다 바탕화면 아이콘이 하나씩 생깁니다. 누르면 앱 첫 화면을 거치지 않고 <b>바로 그 사람 화면</b>이 열려요.</li>
+    <li>연결 직후 <span class="k">바탕화면에 아이콘 놓기</span>, 또는 라인 화면 → <span class="k">전체 메뉴</span> → <span class="k">📌 바탕화면에 놓기</span>.</li>
+    <li>아이폰은 화면 안내에 따라 위젯으로 놓습니다.</li>
+  </ul>
+</section>
+
+<section id="s6"><h2>6. 라인 화면</h2>
+  <ul>
+    <li>맨 위 큰 <span class="k">전화하기</span>, 그 아래 <span class="k">영상통화</span> · <span class="k">사진 보내기</span> · <span class="k">문자 보내기</span>.</li>
+    <li><span class="k">전체 메뉴</span>: 대화방 열기 · 동영상 · 파일 · 유튜브 같이 보기 · 음악 같이 듣기 · 음성 메시지 · 이용 현황 · 바탕화면에 놓기 · 인사 영상 · QR 카드 · 이 라인 설정 · 💞 우리 둘 앨범 · 고객센터.</li>
+    <li>녹음 · 녹화는 통화 화면에서 <b>상대가 허락할 때만</b> 됩니다.</li>
+  </ul>
+</section>
+
+<section id="s7"><h2>7. 꾸미기 · 설정</h2>
+  <ul>
+    <li><span class="k">⚙️ 이 라인 설정</span>: 내 휴대폰에 보일 이름 · 색 · 사진(바탕화면 아이콘과 화면 위쪽에 나와요).</li>
+    <li>상대가 보내 준 사진을 아이콘에 쓸 수 있고, 내 사진을 상대에게 보낼 수도 있어요(선택).</li>
+    <li><span class="k">🎬 인사 영상</span>: 상대 화면에 나오는 짧은 인사 영상을 올립니다.</li>
+  </ul>
+</section>
+
+<section id="s8"><h2>8. QR 카드 (냉장고 · 지갑)</h2>
+  <ul>
+    <li>라인 화면 → 전체 메뉴 → <span class="k">🖨 QR 카드 만들기</span>로 인쇄해 냉장고 · 지갑에 둡니다.</li>
+    <li>첫 화면의 <span class="k">🖨 QR 카드 찍기</span>로 카드를 찍으면 바로 그 사람 화면이 열립니다. 아이콘을 지웠거나 휴대폰을 바꿨을 때 편해요.</li>
+  </ul>
+</section>
+
+<section id="s9"><h2>9. 이용권 · 용량</h2>
+  <ul>
+    <li><b>라인 1개 기준</b> 1개월권 1,700원 · 12개월권 16,500원(부가세 포함). 라인마다 따로 계산하고, <b>만든 사람이</b> 냅니다.</li>
+    <li>라인 화면 → 전체 메뉴 → <span class="k">📊 이용 현황 · 연장</span>에서 남은 기간과 이번 달 음성 · 영상 · 보관 용량을 봅니다.</li>
+    <li>이번 달 용량이 모자라면 ① <b>추가 구입</b>(이번 달만) 또는 ② <b>다음 달 것 당겨 쓰기</b>(남은 기간이 한 달 줄고 이번 달 용량이 한 달치 늘어요).</li>
+    <li>음성 · 영상 용량을 다 써도 문자 · 사진은 그대로 됩니다. 상대 화면에는 「만든 분께 부탁하기」가 나와요.</li>
+  </ul>
+</section>
+
+<section id="s10"><h2>10. 🆘 안심 긴급</h2>
+  <ul>
+    <li>첫 화면 <span class="k">🆘 안심 긴급 · 보호자에게 바로 알림</span>. 보호자를 연결해 두면, 긴급 단추를 누르고 5초 뒤 <b>현재 위치 · 배터리</b>가 보호자에게 갑니다(긴급이 끝날 때까지 2분마다).</li>
+    <li>개통 순서: 안심 긴급 이용권 → 보호자 연결(최소 인원 이상) → <b>시험 신호</b>로 보호자 휴대폰이 실제로 울리는지 확인.</li>
+    <li><span class="k">📞 잠깐! 가족 확인</span>: 수상한 전화를 받았거나 돈을 보내기 전에 가족에게 확인을 요청합니다.</li>
+  </ul>
+  <div class="warn">🚨 생명이 위급하면 119, 범죄 · 위협이면 112에 먼저 신고하세요. 안심 긴급은 보호자에게 알리는 서비스이며, 휴대폰 · 통신 상태에 따라 늦거나 실패할 수 있습니다.</div>
+</section>
+
+<section id="s11"><h2>11. 첫 화면 · 다이얼</h2>
+  <ul>
+    <li>첫 화면에는 내 라인 아이콘들이 나란히 보입니다. 「짝 기다리는 중」「이용권 필요」처럼 할 일이 있으면 아이콘에 <b>!</b>가 붙어요.</li>
+    <li><b>☎ 다이얼 첫 화면</b>: 옛날 전화기 모양 다이얼의 숫자 1~5가 내 라인(사람)이고, 6 짝 맺기 · 7 QR 카드 찍기 · 8 안심 긴급 · 9 사용법 · 0 고객센터입니다. 돌리면 그 화면이 열려요.</li>
+    <li><span class="k">⚙ 나</span>: 언어 · 화면 밝기 · 계정 등.</li>
+  </ul>
+</section>
+
+<section id="s12"><h2>12. 계정 지키기</h2>
+  <p>가입 없이 시작한 계정은 <b>이 휴대폰에만</b> 있습니다. 휴대폰을 바꿔도 라인이 남게 하려면 첫 화면의 <span class="k">계정 지키기</span>로 아이디 · 비밀번호를 정해 두세요.</p>
+</section>
+
+<section id="s13"><h2>13. 문제 해결</h2>
+  <h3>전화가 와도 안 울려요</h3>
+  <p>① 휴대폰 설정 → 앱 → 부름 → 알림 허용 ② (안드로이드) 전체 화면 알림 켜기 ③ 배터리 설정에서 절전 예외로 ④ 앱을 한 번 열어 확인.</p>
+  <h3>「이용권 필요」 · 「연장 필요」가 떠요</h3>
+  <p>라인을 만든 분이 이용권을 고르거나 연장해야 합니다.</p>
+  <h3>코드 시간이 지났어요</h3>
+  <p>만든 쪽 화면에서 <span class="k">새 코드 받기</span>를 눌러 다시 보내 주세요.</p>
+  <p>더 궁금한 점은 고객센터 또는 weapps.kr@gmail.com 으로 알려 주세요. 사용법 영상은 유튜브 @weveapp에 있어요. 🙏</p>
+</section>
+
+<p class="foot">2026년 12월 8일 기준 · 화면과 기능은 앱 업데이트에 따라 조금씩 바뀔 수 있습니다.<br>위브앱솔루션</p>
+</div>
+</body>
+</html>
