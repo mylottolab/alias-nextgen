@@ -23,6 +23,14 @@ NU.ERR = {
   not_enough: '남은 기간이 한 달보다 길 때만 당겨 쓸 수 있습니다.',
   admin: '관리자만 할 수 있습니다.',
 };
+/* 🔴 2026-12-08 오류를 보여 줄 때: 우리가 쓴 한국어 안내는 그대로, 프로그램 오류 글(영어)은 쉬운 말로 */
+NU.friendly = function(e){
+  var m = String((e && (e.message || e.error_description || e.details)) || e || '');
+  if (NU.netErr && NU.netErr(e)) return '인터넷 연결이 잠깐 끊겼어요. 다시 해 주세요.';
+  if (NU.ERR && NU.ERR[m]) return NU.ERR[m];
+  if (/[가-힣]/.test(m)) return m;
+  return '잠시 문제가 있었어요. 다시 해 주세요.';
+};
 NU.errText = function(code){ return NU.ERR[code] || ('잠시 문제가 있었습니다 (' + (code || '?') + ')'); };
 
 NU.esc = function(s){
@@ -438,7 +446,7 @@ NU.protect = function(reason){
         res(true);
       } catch (e) {
         btn.disabled = false;
-        NU.showErr('pkErr', NU.netErr(e) ? '인터넷 연결이 잠깐 끊겼어요. 다시 눌러 주세요.' : (e.message || String(e)));
+        NU.showErr('pkErr', NU.netErr(e) ? '인터넷 연결이 잠깐 끊겼어요. 다시 눌러 주세요.' : NU.friendly(e));
       }
     };
   });

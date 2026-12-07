@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="alias_common.js?v=20261208a"></script>
 <script src="alias_qr.js?v=20261123a"></script>
-<script src="nureum.js?v=20261123c"></script>
+<script src="nureum.js?v=20261208c"></script>
 <style>
 /* 🔴 2026-11-01 — 냉장고 자석(9cm 네모) · 지갑 카드(8.5 × 5.4cm) */
 .cards{display:flex;flex-direction:column;gap:18px;align-items:center}
@@ -66,7 +66,7 @@
         '<div class="nm">' + NU.esc(L.name) + '</div><div class="how">' + how + '</div><span class="brand">누름 · 누르면 바로</span></div><div class="qr" id="q2"></div></div>';
     await AL.drawQr(document.getElementById('q1'), url, 96);
     await AL.drawQr(document.getElementById('q2'), url, 84);
-  } catch (e) { NU.showErr('err', e.message || String(e)); }
+  } catch (e) { NU.showErr('err', NU.friendly(e)); }
 })();
 /* 🖨 2026-11-23 인쇄 — 앱 안에서는 window.print() 가 아무 일도 안 해서 눌러도 반응이 없었습니다.
    · 안드로이드 앱: 휴대폰 인쇄 창(AliasNative.printPage — PDF로 저장 · 프린터 고르기)

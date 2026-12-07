@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="alias_common.js?v=20261208a"></script>
 <script src="alias_qr.js?v=20261123a"></script>
-<script src="nureum.js?v=20261123c"></script>
+<script src="nureum.js?v=20261208c"></script>
 <script src="nureum_greet.js?v=20261123d"></script>
 </head>
 <body>
@@ -128,7 +128,7 @@ async function makeLine(){
     history.replaceState(null, '', 'nureum_new.html?line=' + lineId);
     await loadLine();
   } catch (e) {
-    console.error(e); NU.showErr('err', NU.netErr(e) ? '인터넷 연결이 잠깐 끊겼어요. 다시 눌러 주세요.' : (e.message || String(e))); btn.disabled = false;
+    console.error(e); NU.showErr('err', NU.netErr(e) ? '인터넷 연결이 잠깐 끊겼어요. 다시 눌러 주세요.' : NU.friendly(e)); btn.disabled = false;
   }
 }
 
@@ -204,7 +204,7 @@ document.getElementById('renew').onclick = async function(){
     var r = await NU.rpc('nureum_new_code', { p_line: lineId });
     if (!r.ok) { if (r.error === 'paired') return loadLine(); NU.showErr('err', NU.errText(r.error)); return; }
     paintCode(r.code, r.expires_at);
-  } catch (e) { NU.showErr('err', e.message || String(e)); }
+  } catch (e) { NU.showErr('err', NU.friendly(e)); }
 };
 document.getElementById('copy').onclick = function(){ AL.copyText(rawCode, this); };
 /* 🔴 2026-11-01 — 상대 폰 대신 설정해 주기: ① 설치 QR → ② 앱에서 [누름만 쓸래요] → ③ 이 화면 QR 찍기 → 끝 */
@@ -241,7 +241,7 @@ document.getElementById('share').onclick = function(){
     if (window.NUG && NUG.picker) media = NUG.picker(document.getElementById('media'), function(){ return document.getElementById('name').value.trim(); }, function(p){ pvPhoto = p; paintPreview(); });
     show('stepForm');
     paintPreview();
-  } catch (e) { console.error(e); NU.showErr('err', e.message || String(e)); }
+  } catch (e) { console.error(e); NU.showErr('err', NU.friendly(e)); }
 })();
 </script>
 </body>

@@ -9,7 +9,7 @@
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="alias_common.js?v=20261208a"></script>
-<script src="nureum.js?v=20261123c"></script>
+<script src="nureum.js?v=20261208c"></script>
 <style>
 .use{border-radius:22px;background:#1B1B1F;color:#fff;padding:18px;display:flex;flex-direction:column;gap:12px}
 .use .r{display:flex;justify-content:space-between;font-size:14px}
@@ -208,7 +208,7 @@ document.getElementById('pay').onclick = async function(){
     setTimeout(function(){ if (buying) { NU.closeSheet(); buying = false; document.getElementById('pay').disabled = false; } }, 90000);
   } catch (e) {
     buying = false; this.disabled = false;
-    NU.showErr('err', e.message || String(e));
+    NU.showErr('err', NU.friendly(e));
   }
 };
 /* =====================================================================
@@ -258,7 +258,7 @@ function webPay(which){
         P_NEXT_URL: out.nextUrl, P_NOTI_URL: out.notiUrl, P_CLOSE_URL: out.closeUrl, P_CHARSET: 'UTF-8',
         P_TIMESTAMP: out.timestamp, P_CHKFAKE: out.chkfake,
       });
-    } catch (e) { err(e.message || String(e)); this.disabled = false; }
+    } catch (e) { err(NU.friendly(e)); this.disabled = false; }
   };
   /* PayPal 단추 */
   (async function(){
@@ -276,13 +276,13 @@ function webPay(which){
         createOrder: async function(){
           err('');
           var o; try { o = await AL.callFn('nureum-web-pay', { action: 'paypal_create', lineId: L.id, kind: KIND[which], qty: qty }); }
-          catch (e) { err(e.message || String(e)); throw e; }
+          catch (e) { err(NU.friendly(e)); throw e; }
           if (!o || !o.ok || !o.id) { err((o && o.error) || 'PayPal 주문을 만들지 못했습니다'); throw new Error('create'); }
           return o.id;
         },
         onApprove: async function(data){
           var r; try { r = await AL.callFn('nureum-web-pay', { action: 'paypal_capture', orderID: data.orderID }); }
-          catch (e) { err(e.message || String(e)); return; }
+          catch (e) { err(NU.friendly(e)); return; }
           if (r && r.ok) { NU.closeSheet(); payDone({ ok: true, already: r.already }); }
           else err((r && r.error) || '결제를 마치지 못했습니다');
         },

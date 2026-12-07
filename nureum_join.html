@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="alias_common.js?v=20261208a"></script>
 <script src="alias_qr.js?v=20261123a"></script>
-<script src="nureum.js?v=20261123c"></script>
+<script src="nureum.js?v=20261208c"></script>
 <script src="nureum_greet.js?v=20261123d"></script>
 </head>
 <body>
@@ -122,7 +122,7 @@ async function check(raw){
     paintMode();
     document.getElementById('goApp').href = storeUrl();
     show('stepForm');
-  } catch (e) { NU.showErr('err', e.message || String(e)); show('stepCode'); }
+  } catch (e) { NU.showErr('err', NU.friendly(e)); show('stepCode'); }
 }
 
 async function join(){
@@ -162,7 +162,7 @@ async function join(){
     NU.offerPin(l);   // 🔴 바로 바탕화면 아이콘 권하기
   } catch (e) {
     console.error(e);
-    NU.showErr('err', String(e && e.message || e).indexOf('anonymous') >= 0 ? NU.anonErrText(e) : (e.message || String(e)));
+    NU.showErr('err', String(e && e.message || e).indexOf('anonymous') >= 0 ? NU.anonErrText(e) : NU.friendly(e));
   }
   busy = false; btn.disabled = false;
 }
