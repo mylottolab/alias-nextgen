@@ -61,6 +61,8 @@
                        en: ['🔢 Speed dial holds aliases and plain numbers · number slots show 🔢', DIAL_EN, LANG_EN, REPLY_EN] }
   ];
   NEWS.nureum = [
+    { d: '2026.12.08', ko: ['👆 첫 화면에서 라인 아이콘이 맨 위로 — 누르면 바로 그 사람', '🏷 긴 라인 이름도 두 줄까지 다 보여요', '🛠 이용권 화면에 문제가 생기면 쉬운 안내와 [다시 해 보기]'],
+                       en: ['👆 Your line icons now come first on the home screen', '🏷 Long line names show in full (up to two lines)', '🛠 Clear message and a Retry button if the plan screen can’t load'] },
     { d: '2026.11.27', ko: ['📜 12월 4일부터 이용약관이 바뀌었어요 — 범죄 · 불법 이용 금지와 수사 협조, 부정 이용 방지 조항이 더해집니다(약관 · 개인정보처리방침에서 볼 수 있어요)'], en: ['📜 Our Terms changed on December 4: new clauses banning criminal or illegal use, on cooperation with lawful investigations, and on preventing abuse (see Terms and Privacy Policy)'] },
     { d: '2026.11.24', ko: ['⇆ 부름 앱 첫 화면에서 오른쪽 주황 [누름]을 누르면 바로 누름 다이얼', '🟢 아래쪽 단추 이름이 [부름 사용하러 가기](초록)로'],
                        en: ['⇆ In the Burum app, tap orange [Nureum] on the first screen to open the Nureum dial', '🟢 The bottom button is now green [Use Burum]'] },

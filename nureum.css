@@ -36,7 +36,7 @@ html,body{margin:0;background:var(--nu-bg);color:var(--nu-ink);
 .nu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
 .nu-tile{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:inherit;background:none;border:none;font:inherit;cursor:pointer;padding:0}
 .nu-tile .nu-ico{width:72px;height:72px;border-radius:22px;font-size:30px;position:relative}
-.nu-tile b{font-size:14.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nu-tile b{font-size:14.5px;max-width:100%;overflow:hidden;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}   /* 🔴 2026-12-08 긴 이름 두 줄까지 */
 .nu-tile small{font-size:12px;color:var(--nu-sub)}
 .nu-tile .tag{position:absolute;right:-6px;top:-6px;background:#FFE14D;color:#1B1B1F;font-size:11px;font-weight:900;border-radius:999px;padding:2px 7px}
 .nu-hidden{display:none !important}
@@ -53,3 +53,9 @@ html,body{margin:0;background:var(--nu-bg);color:var(--nu-ink);
 .nu-qr svg,.nu-qr img,.nu-qr canvas{width:208px;height:208px;background:#fff;border-radius:12px}
 .nu-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
 .nu-bar i{display:block;height:10px;border-radius:5px}
+
+/* 🔴 2026-12-08 좁은 폰: 위 줄 단추를 조금 줄여 「누름」 제목이 잘리지 않게 */
+@media (max-width:400px){ .nu-top{gap:6px} .nu-top > svg{width:32px;height:32px;flex:none} .nu-top h1{flex:0 0 auto;font-size:20px} .nu-top .nu-back, .nu-top a{padding:0 10px !important;font-size:14px !important;min-width:0} }
+/* 🔴 2026-12-08 첫 화면 작은 두 단추(다이얼 · 부름) 한 줄 */
+.nu-mini{display:flex;gap:8px} .nu-mini > *{flex:1;min-width:0;height:44px !important;font-size:14.5px !important}
+.nu-mini > [hidden]{display:none !important}
