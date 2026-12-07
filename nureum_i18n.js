@@ -12,6 +12,10 @@
   document.documentElement.lang = EN ? 'en' : 'ko';
   window.BN = window.BN || {};
   BN.en = EN;
+  /* 🔴 2026-12-08 주간 · 야간 — 고른 것을 이 폰에 기억(nureum_theme). 고른 적 없으면 폰 설정을 따름 */
+  var TK = 'nureum_theme', TH = get(TK);
+  if (TH === 'light' || TH === 'dark') document.documentElement.setAttribute('data-theme', TH);
+  function isDark(){ var a = document.documentElement.getAttribute('data-theme'); return a ? a === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
   BN.controls = function(host){
     if (!host || host.querySelector('.bn-ctl')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'bn-ctl'; b.textContent = EN ? 'KO' : 'EN';
@@ -21,6 +25,27 @@
     var me = host.querySelector('#meBtn');
     if (me) { host.insertBefore(b, me); if (me.style.marginLeft === 'auto') { me.style.marginLeft = '6px'; b.style.marginLeft = 'auto'; } }
     else { b.style.marginLeft = 'auto'; host.appendChild(b); }
+    /* 🔴 2026-12-08 첫 화면 위쪽에 [🌙/☀️] · [로그인/로그아웃] 도 — 처음 온 분이 ⚙ 나 안을 찾지 않아도 */
+    var page = (location.pathname.split('/').pop() || '').toLowerCase();
+    if (['nureum.html', 'nureum_home_dial.html'].indexOf(page) < 0) return;
+    var pill = 'height:40px;min-width:40px;padding:0 9px;border:none;border-radius:999px;background:rgba(127,127,127,.18);color:inherit;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer;flex:none;white-space:nowrap;margin-left:6px';
+    var th = document.createElement('button'); th.type = 'button'; th.className = 'bn-th'; th.style.cssText = pill + ';font-size:17px';
+    function paintTh(){ var d = isDark(); th.textContent = d ? '☀️' : '🌙'; th.setAttribute('aria-label', d ? (EN ? 'Day mode' : '주간으로') : (EN ? 'Night mode' : '야간으로')); }
+    th.onclick = function(){ var to = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', to); set(TK, to); paintTh(); };
+    paintTh(); host.insertBefore(th, b.nextSibling);
+    var ac = document.createElement('button'); ac.type = 'button'; ac.className = 'bn-acct'; ac.setAttribute('data-noi18n', '1'); ac.style.cssText = pill; ac.hidden = true;
+    host.insertBefore(ac, th.nextSibling);
+    (async function(){
+      var s = null; try { s = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
+      ac.textContent = s ? (EN ? 'Log out' : '로그아웃') : (EN ? 'Log in' : '로그인');
+      ac.onclick = function(){
+        if (s) { if (window.NU && NU.logout) NU.logout(s.user); else if (confirm(AL.t('outAsk'))) AL.signOut(); }   /* 가입 없이 쓰는 계정은 NU.logout 이 한 번 더 묻습니다 */
+        else location.href = 'alias_auth.html?login=1&next=' + encodeURIComponent(page);
+      };
+      ac.hidden = false;
+    })();
+    /* 좁은 폰: ⚙ 나 → ⚙ 로 줄여 한 줄에 */
+    if (me && window.innerWidth < 400) { me.textContent = '⚙'; me.style.padding = '0'; me.style.width = '40px'; me.style.height = '40px'; }
   };
   function addCtl(){ BN.controls(document.querySelector('.nu-top')); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCtl); else addCtl();

@@ -5,8 +5,11 @@
   --nu-main:#E4572E; --nu-main-ink:#FFFFFF; --nu-ok:#1F8A5B; --nu-warn:#B8401D;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --nu-bg:#121317; --nu-ink:#F3F3F5; --nu-sub:#A9ABB3; --nu-line:#2A2C33; --nu-soft:#1F2128; --nu-note:#1A1D26; --nu-warn:#FF8A66; }
+  :root:not([data-theme="light"]){ --nu-bg:#121317; --nu-ink:#F3F3F5; --nu-sub:#A9ABB3; --nu-line:#2A2C33; --nu-soft:#1F2128; --nu-note:#1A1D26; --nu-warn:#FF8A66; color-scheme:dark; }
 }
+/* 🔴 2026-12-08 첫 화면 [🌙/☀️] 단추로 고른 것 */
+:root[data-theme="dark"]{ --nu-bg:#121317; --nu-ink:#F3F3F5; --nu-sub:#A9ABB3; --nu-line:#2A2C33; --nu-soft:#1F2128; --nu-note:#1A1D26; --nu-warn:#FF8A66; color-scheme:dark; }
+:root[data-theme="light"]{ color-scheme:light; }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--nu-bg);color:var(--nu-ink);
   font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -59,3 +62,6 @@ html,body{margin:0;background:var(--nu-bg);color:var(--nu-ink);
 /* 🔴 2026-12-08 첫 화면 작은 두 단추(다이얼 · 부름) 한 줄 */
 .nu-mini{display:flex;gap:8px} .nu-mini > *{flex:1;min-width:0;height:44px !important;font-size:14.5px !important}
 .nu-mini > [hidden]{display:none !important}
+/* 🔴 2026-12-08 첫 화면 위쪽 단추가 많아져 좁은 폰에서는 둘째 줄로 */
+.nu-top{flex-wrap:wrap;row-gap:8px;justify-content:flex-end}
+.nu-top h1{flex:1 0 auto}

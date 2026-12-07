@@ -4720,6 +4720,15 @@ AL.topBar = async function(){
 
     }   // !acctOnly
 
+    /* 🔴 2026-12-08 첫 화면(부름 · 누름 갈림길 · 다이얼 첫 화면)에도 [로그인] / [로그아웃] — 처음 온 분이 찾기 쉽게 */
+    if (!wantAcct && ['burum_home_split.html', 'burum_home_dial.html'].indexOf(page) >= 0) {
+      var sessF = null; try { sessF = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
+      bar.appendChild(mk(sessF ? (en ? 'Log out' : '로그아웃') : (en ? 'Log in' : '로그인'), function(){
+        if (sessF) { if (confirm(AL.t('outAsk'))) AL.signOut(); }
+        else location.href = 'alias_auth.html?login=1&next=' + encodeURIComponent(page);
+      }));
+    }
+
     /* 연락처 · 통화 기록 · 나 — MyPage · 로그인/로그아웃 (2026-10-01) · 2026-10-19 대화 · 전화번호부 · 부름번호 · 동시통보에도 */
     if (wantAcct && menuMode) {
       var sessM = null; try { sessM = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
