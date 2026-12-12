@@ -17,9 +17,9 @@ const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: 
 
 function b64urlDec(s: string): string { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return atob(s); }
 function b64url(bytes: Uint8Array): string { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-async function sign(data: string, key: string): Promise<string> {
+async function sign(data: string, key: string, dom = 'qr1'): Promise<string> {   // 🔴 2026-12-12 dom: qr1(1:1 · 방) · qrt1(임시연락처)
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return b64url(new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('qr1|' + data))));
+  return b64url(new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(dom + '|' + data))));
 }
 function same(a: string, b: string) { let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ (b.charCodeAt(i) || 0); return d === 0; }
 
@@ -32,7 +32,23 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     const t = String(b.t || ''), action = b.action === 'read' ? 'read' : 'reply';
     const [body, sig] = t.split('.');
-    if (!body || !sig || !same(await sign(body, KEY), sig)) return json({ error: 'bad_token' }, 403);
+    if (!body || !sig) return json({ error: 'bad_token' }, 403);
+    /* 🔴 2026-12-12 임시연락처 알림의 답장 · 읽음 (44_temp_quick_reply.sql) — 열쇠 = 대화 | 기한 */
+    if (same(await sign(body, KEY, 'qrt1'), sig)) {
+      const [thread, texp] = b64urlDec(body).split('|');
+      if (!thread || !(Number(texp) > Date.now() / 1000)) return json({ error: 'expired' }, 410);
+      const ttext = String(b.text || '').trim();
+      if (action === 'reply' && !ttext) return json({ error: 'empty' }, 400);
+      const tr = await fetch(SUPABASE_URL + '/rest/v1/rpc/temp_quick_reply', {
+        method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_key: KEY, p_thread: thread, p_action: action, p_text: ttext }),
+      });
+      const tout = await tr.json().catch(() => ({}));
+      if (!tr.ok || !tout || !tout.ok) { console.error('[qr-temp] 🔴', tr.status, JSON.stringify(tout).slice(0, 200)); return json({ error: (tout && (tout.error || tout.message)) || 'save_failed' }, 400); }
+      console.log('[qr-temp] ✓ ' + action + ' thread=' + thread.slice(0, 8));
+      return json({ ok: true });
+    }
+    if (!same(await sign(body, KEY), sig)) return json({ error: 'bad_token' }, 403);
     const [side, link, exp] = b64urlDec(body).split('|');
     if (!side || !link || !(Number(exp) > Date.now() / 1000)) return json({ error: 'expired' }, 410);
     const text = String(b.text || '').trim();

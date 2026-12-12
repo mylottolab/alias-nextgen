@@ -32,6 +32,24 @@ async function qrToken(side: string, link: string, key: string): Promise<string>
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('qr1|' + body)));
   return body + '.' + b64url(sig);
 }
+/* 🔴 2026-12-12 임시연락처 답장 열쇠: 대화(thread) 하나 · 7일 · 서명 머리 'qrt1|' (1:1 대화 열쇠 'qr1|' 와 섞이지 않게) */
+async function tempQrToken(thread: string, key: string): Promise<string> {
+  const body = b64urlStr(thread + '|' + String(Math.floor(Date.now() / 1000) + 7 * 86400));
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return body + '.' + b64url(new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('qrt1|' + body))));
+}
+async function tempQrTargets(thread: string, tokens: string[]): Promise<Record<string, any>> {
+  const out: Record<string, any> = {};
+  try {
+    const url = Deno.env.get('SUPABASE_URL')!, anon = Deno.env.get('SUPABASE_ANON_KEY') ?? Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? '';
+    const r = await fetch(url + '/rest/v1/rpc/temp_qr_targets', { method: 'POST',
+      headers: { apikey: anon, Authorization: 'Bearer ' + anon, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_key: Deno.env.get('TEMP_PUSH_KEY') || '', p_thread: thread, p_tokens: tokens }) });
+    if (r.ok) for (const x of (await r.json()) || []) out[x.token] = x;
+    else console.warn('[temp-push] temp_qr_targets ' + r.status + ' (SQL 44 전이면 예전 알림 그대로)');
+  } catch (_e) {}
+  return out;
+}
 async function qrTargets(linkId: string, tokens: string[]): Promise<Record<string, any>> {
   const out: Record<string, any> = {};
   try {
@@ -173,11 +191,33 @@ Deno.serve(async (req) => {
       apns: { headers: { 'apns-priority': '10', 'apns-push-type': 'alert' }, payload: { aps: { alert: { title: label ? ('임시연락처 · ' + label) : '임시연락처', body: String(b.preview || '새 메시지가 왔습니다') }, sound: 'default', 'thread-id': 'temp-' + String(b.threadId || '') } } },   // 🔴 2026-10-10 아이폰 — 소리
     };
 
+    /* 🔴 2026-12-12 임시연락처도 위에 뜨게 + [읽음] [답장] (44_temp_quick_reply.sql)
+       · 답장 되는 새 안드로이드 앱(qr1) → data 만 → 앱이 위에 뜨는 알림 + 단추
+       · 아이폰 → category 'QR' + 열쇠 · 옛 안드로이드 → 예전 알림을 「높음」으로 */
+    payload.android.priority = 'HIGH';
+    (payload.android.notification as any).notification_priority = 'PRIORITY_HIGH';
+    const threadId = String(b.threadId || '');
+    const TQ = /^[0-9a-f-]{36}$/.test(threadId) ? await tempQrTargets(threadId, tokens) : {};
+    const TKEY = Deno.env.get('TEMP_PUSH_KEY') || '';
+    const TQR_URL = (Deno.env.get('SUPABASE_URL') || '') + '/functions/v1/alias-quick-reply';
+    const tTitle = label ? ('임시연락처 · ' + label) : '임시연락처', tBody = String(b.preview || '새 메시지가 왔습니다');
     let sent = 0;
     for (const t of tokens) {
+      const g = (TQ as any)[t];
+      let m: any = payload;
+      if (g && g.can_reply && TKEY) {
+        const qr = await tempQrToken(threadId, TKEY);
+        if (String(g.caps || '').indexOf('qr1') >= 0) {
+          m = { data: { kind: 'message', link_id: 'temp-' + threadId, url: payload.data.url, title: tTitle, body: tBody, qr: qr, qr_url: TQR_URL },
+                android: { priority: 'HIGH' } };
+        } else {
+          m = JSON.parse(JSON.stringify(payload));
+          m.data.qr = qr; m.data.qr_url = TQR_URL; m.apns.payload.aps.category = 'QR';
+        }
+      }
       const r = await fetch('https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send', {
         method: 'POST', headers: { Authorization: 'Bearer ' + at, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: Object.assign({ token: t }, payload) }),
+        body: JSON.stringify({ message: Object.assign({ token: t }, m) }),
       });
       const head = String(t).slice(0, 12) + '…';
       if (r.ok) { sent++; console.log('[temp-push] ✓ 보냈습니다 (' + head + ')'); }
