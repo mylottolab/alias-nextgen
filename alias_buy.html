@@ -150,6 +150,19 @@ document.addEventListener("DOMContentLoaded", function(){
     <span class="ar">›</span>
   </a>
 
+  <!-- 🌐 2026-12-20 AI 시간 — AI 통역 · AI 전화비서 위브 · 기타 AI 서비스가 함께 씁니다(따로 파는 상품, interp_buy.html) -->
+  <a class="storlink" href="interp_buy.html" id="aiLink">
+    <span class="ic">🌐</span>
+    <span class="tx"><span class="t1" id="aiL1">AI 통역 · 비서 · 기타 서비스 시간 구매</span><span class="t2" id="aiL2">AI 통역 · AI 전화비서 위브 · 기타 AI 서비스에 함께 써요 (이용권과 따로)</span></span>
+    <span class="ar">›</span>
+  </a>
+  <script>
+  if (window.AL && AL.lang === 'en') {
+    document.getElementById('aiL1').textContent = 'Buy time for AI interpreting · secretary · other services';
+    document.getElementById('aiL2').textContent = 'Shared by AI interpreting, the AI phone secretary Weve and other AI services (separate from your pass)';
+  }
+  </script>
+
   <p class="note" data-t="plNote"></p>
 
 </div>
