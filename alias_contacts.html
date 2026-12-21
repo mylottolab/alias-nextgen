@@ -115,6 +115,17 @@ document.addEventListener("DOMContentLoaded", function(){
 #popmenu .spdgrid button.used{opacity:.6}
 #popmenu .spdgrid button small{display:block;font-size:10.5px;font-weight:400;
   opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 2026-12-21 단순화 — 대화 화면 */
+.wrap > a[href="sos.html"]:not(.sos-pill), #bnEntry, #bcEntry, #tmpEntry, .add-grid, .sortrow{display:none !important}
+.th-r{display:flex;align-items:center;gap:8px}
+.sos-pill{padding:7px 11px;border-radius:999px;background:rgba(224,36,36,.14);color:#ff6b62;border:1px solid rgba(224,36,36,.45);font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+#plus.plusbtn{width:auto;height:auto;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800;line-height:1.2}
+.tools .sortbtn{flex:none}
+.qchips{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
+.qchips::-webkit-scrollbar{display:none}
+.qchips a{flex:none;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);font-size:13.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap}
+details.legend.moved{margin-top:18px;opacity:.85}
 </style>
 <style>
 /* 🔴 2026-09-16 — 이름 옆 작은 내 얼굴표
@@ -177,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   <div class="tophead">
     <h1 class="h2" data-t="cntTitle"></h1>
-    <button class="plusbtn" id="plus" data-t-aria="ariaAdd">+</button>
+    <span class="th-r"><a href="sos.html" class="sos-pill" id="sosPill">🆘 긴급</a><button class="plusbtn" id="plus" data-t-aria="ariaAdd">+</button></span>
   </div>
   <!-- 🔴 2026-11-14 안심 긴급 -->
   <a href="sos.html" style="display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,#E02424,#FF5A4F);color:#fff;font-weight:900;font-size:15.5px;text-decoration:none" data-t="sosBar">🆘 안심 긴급 · 보호자에게 바로 알림</a>
@@ -201,6 +212,14 @@ document.addEventListener("DOMContentLoaded", function(){
   </details>
 
   <div id="twin" class="ok" data-t="cntSamePeer"></div>
+
+  <!-- 2026-12-21 단순화 — 큰 카드 4개 · 단추 4개 → 칩 한 줄. 사람 목록이 바로 보이게 -->
+  <div class="qchips" id="qchips">
+    <a href="alias_phone.html" id="qcBook">☎️ 전화번호부</a>
+    <a href="burum_bcast.html" id="qcCast">📢 동시통보</a>
+    <a href="burum_temp.html" id="qcTemp">🎫 임시연락처</a>
+    <a href="alias_room_new.html" id="qcRoom">👥 단체방</a>
+  </div>
 
   <!-- 🔴 2026-10-19 — 첫 접속을 쉽게: ① 받은 연결 요청을 맨 위에 크게(그 자리에서 수락) ② 연락처가 비었으면 환영 안내 -->
   <div id="rqTop"></div>
@@ -241,6 +260,16 @@ document.addEventListener("DOMContentLoaded", function(){
 
   <div id="list"></div>
   <div id="err" class="err"></div>
+  <script>
+  /* 2026-12-21 정렬 단추는 검색칸 옆으로, 「이름이 왜 셋인가요?」는 목록 아래로 · 칩 영어 · + 에 글씨 */
+  (function(){ try {
+    var en = window.AL && AL.lang === 'en';
+    var sb = document.getElementById('sortBtn'), tl = document.querySelector('.tools'); if (sb && tl) tl.appendChild(sb);
+    var lg = document.querySelector('details.legend'), er = document.getElementById('err'); if (lg && er) { er.parentNode.insertBefore(lg, er.nextSibling); lg.classList.add('moved'); }
+    var p = document.getElementById('plus'); if (p) p.textContent = en ? '＋ Connect' : '＋ 연결하기';
+    if (en) { var M = { qcBook: '☎️ Phone book', qcCast: '📢 Broadcast', qcTemp: '🎫 One-time contact', qcRoom: '👥 Group room' }; for (var k in M) document.getElementById(k).textContent = M[k]; document.getElementById('sosPill').textContent = '🆘 SOS'; }
+  } catch (e) {} })();
+  </script>
 
 </div>
 
