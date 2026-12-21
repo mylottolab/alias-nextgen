@@ -4686,7 +4686,8 @@ AL.topBar = async function(){
     var dark = document.documentElement.getAttribute('data-mode') !== 'light';
     /* 🔴 2026-10-21 흰색 · 하늘 대화창은 늘 흰 바탕이라 주간/야간 단추를 숨깁니다 */
     var fixedLight = ['white', 'sky'].indexOf(document.documentElement.getAttribute('data-color')) >= 0;
-    if (!fixedLight) bar.appendChild(mk(dark ? (en ? '☀️ Day' : '☀️ 주간') : (en ? '🌙 Night' : '🌙 야간'), async function(){
+    /* 2026-12-21 아래 탭이 있는 화면은 주간/야간 · EN 을 「나」 메뉴로 (위쪽 단추줄을 줄입니다) */
+    if (!fixedLight && !tabbed) bar.appendChild(mk(dark ? (en ? '☀️ Day' : '☀️ 주간') : (en ? '🌙 Night' : '🌙 야간'), async function(){
       try {
         var t = AL.readThemeCache();
         t.mode = (document.documentElement.getAttribute('data-mode') === 'light') ? 'dark' : 'light';
@@ -4697,7 +4698,7 @@ AL.topBar = async function(){
     }));
 
     /* EN / 한국어 — 바꾼 뒤 화면을 새로 읽어 모든 글씨를 바꿉니다 */
-    bar.appendChild(mk(en ? '한국어' : 'EN', async function(){
+    if (!tabbed) bar.appendChild(mk(en ? '한국어' : 'EN', async function(){
       try { await AL.setLang(en ? 'kr' : 'en'); } catch (e) { console.warn('[topbar] 언어 저장 실패', e); }
       location.reload();
     }));

@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261221a"></script>
-<script src="burum_home_mode.js?v=20261124b"></script>
+<script src="alias_common.js?v=20261221b"></script>
+<script src="burum_home_mode.js?v=20261221b"></script>
 <script src="burum_partner_ref.js?v=20261029"></script>
 <!-- 🔴 2026-09-13 — 사진 압축(AL.compressImage)이 여기 있습니다 -->
 <script src="alias_media.js?v=20260928b"></script>
@@ -639,6 +639,8 @@ async function makeAlias(){
     document.getElementById('name').value = '';
     showOk(AL.t('aliasCreated'));
     await reload();
+    /* 2026-12-21 — 막 가입한 분: 첫 별칭을 만들면 바로 💬 대화로 */
+    try { if (sessionStorage.getItem('burum_new') === '1') { sessionStorage.removeItem('burum_new'); setTimeout(function(){ location.href = 'alias_contacts.html'; }, 900); } } catch (e) {}
   } catch (e) {
     console.error(e);
     showErr(AL.t('errGeneric', { msg: e.message || String(e) }));

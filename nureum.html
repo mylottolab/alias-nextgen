@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="nureum.css?v=20261208t"><script src="nureum_i18n.js?v=20261208t"></script>
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261221a"></script>
+<script src="alias_common.js?v=20261221b"></script>
 <script src="alias_qr.js?v=20261123a"></script>
 <script src="nureum.js?v=20261208c"></script>
-<script src="burum_home_mode.js?v=20261124b"></script>
+<script src="burum_home_mode.js?v=20261221b"></script>
 <script>
 /* ☎ 2026-11-22 — 누름만 쓰는 분 · 다이얼 첫 화면이면 다이얼로 ([전체 라인 보기]는 ?list=1 로 와서 그대로) */
-try { if (window.BURUM_HOME === 'dial' && localStorage.getItem('burum_first_screen') === 'nureum' && !/[?&]list=1/.test(location.search)) location.replace('nureum_home_dial.html'); } catch (e) {}
+try { if (window.NUREUM_HOME === 'dial' && localStorage.getItem('burum_first_screen') === 'nureum' && !/[?&]list=1/.test(location.search)) location.replace('nureum_home_dial.html'); } catch (e) {}
 </script>
 </head>
 <body>
@@ -56,7 +56,7 @@ try { if (window.BURUM_HOME === 'dial' && localStorage.getItem('burum_first_scre
 <script>
 document.getElementById('meBtn').onclick = function(){ NU.meSheet(); };
 /* ☎ 2026-11-22 다이얼 첫 화면을 쓰는 폰이면 위쪽에 [☎ 다이얼] — 목록에서 다이얼로 돌아가기 */
-(function(){ try { if (window.BURUM_HOME !== 'dial') return;
+(function(){ try { if (window.NUREUM_HOME !== 'dial') return;
   var d = document.getElementById('dialBtn');
   d.href = localStorage.getItem('burum_first_screen') === 'nureum' ? 'nureum_home_dial.html' : 'burum_home_dial.html';
   d.hidden = false; } catch (e) {} })();

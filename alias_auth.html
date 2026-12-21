@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261221a"></script>
+<script src="alias_common.js?v=20261221b"></script>
 <script src="burum_partner_ref.js?v=20261029"></script>
-<script src="burum_home_mode.js?v=20261124b"></script>
+<script src="burum_home_mode.js?v=20261221b"></script>
 <script>
 /* ⚠ alias_common.js 를 못 읽으면 화면이 텅 빕니다. 글씨를 채우는 것이
    그 파일이기 때문입니다. 빈 화면만 보면 원인을 알 수가 없어서,
@@ -57,6 +57,9 @@ document.addEventListener("DOMContentLoaded", function(){
 .safe-note p.on{display:inline-block}
 html[data-mode="light"] .safe-note p{color:#B4410C;background:rgba(234,88,12,.07);
   border-color:rgba(234,88,12,.35)}
+/* 2026-12-21 단순화 — 첫 소개는 제목 · 한 줄 · 단추만. 긴 기능 설명은 「📘 전체 기능 소개」에 */
+#stepHello .hl-f,#stepHello .hl-c,#stepHello [data-t="hlLead1"],#stepHello [data-t="hlLead2"]{display:none}
+.nu-line{display:block;width:100%;margin:18px 0 0;padding:12px 10px;background:none;border:0;border-top:1px solid rgba(128,128,128,.25);color:#E4572E;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
 /* 🔴 2026-11-06 — 사업자 정보(footer)가 로그인 칸 옆으로 붙어 폭이 좁아지던 것: 늘 아래 줄로 */
 body.center{flex-wrap:wrap;align-content:center}
 body.center > footer{flex:0 0 100%;max-width:none !important;box-sizing:border-box;padding-left:max(18px,calc(50% - 280px)) !important;padding-right:max(18px,calc(50% - 280px)) !important}
@@ -73,12 +76,6 @@ body.center > footer{flex:0 0 100%;max-width:none !important;box-sizing:border-b
          남겨둡니다. 되돌아갈 길이 없으면 갇힌 느낌이 듭니다. -->
   <div id="stepHello" class="step">
 
-    <!-- 🔴 2026-11-01 — 누름만 쓰실 분: 가입 없이 바로 누름 화면으로 (화면 맨 위에 둡니다) -->
-    <div class="nu-pick" style="margin:0 0 18px;padding:14px 15px;border-radius:16px;border:2px solid #E4572E;background:rgba(228,87,46,.08);text-align:left;word-break:keep-all">
-      <div style="font-size:16px;font-weight:900">📌 누름만 쓰실 건가요?</div>
-      <div style="font-size:13px;opacity:.85;line-height:1.6;margin:4px 0 10px">엄마 · 아들 · 우리 자기… 정해진 한 사람과 바탕화면 아이콘 하나로 바로 연결. <b>가입 없이</b> 시작해요.</div>
-      <button class="btn nuOnly" type="button" style="margin:0;background:#E4572E;color:#fff;border:none">누름만 쓸래요 · 가입 없이 시작</button>
-    </div>
     <h1 class="hl-t" data-t="hlTitle"></h1>
     <p class="hl-l" data-t="hlLead1"></p>
     <p class="hl-l" data-t="hlLead2"></p>
@@ -108,17 +105,14 @@ body.center > footer{flex:0 0 100%;max-width:none !important;box-sizing:border-b
     <p class="hl-p" data-t="hlPrice"></p>
 
     <button id="helloGo" class="btn" data-t="hlStart"></button>
+    <button id="helloLogin" class="btn ghost" type="button" style="margin-top:10px">이미 계정이 있어요 · 로그인</button>
+    <!-- 2026-12-21 누름만 쓰실 분: 큰 카드 → 아래 작은 줄 하나 -->
+    <button class="nuOnly nu-line" type="button">📌 누름만 쓸래요 · 가입 없이 시작 ›</button>
   </div>
 
   <!-- ── 로그인 / 가입 ────────────────────────────────── -->
   <div id="stepAuth" class="step on">
 
-    <!-- 🔴 2026-11-01 — 누름만 쓰실 분: 가입 없이 바로 누름 화면으로 (화면 맨 위에 둡니다) -->
-    <div class="nu-pick" style="margin:0 0 18px;padding:14px 15px;border-radius:16px;border:2px solid #E4572E;background:rgba(228,87,46,.08);text-align:left;word-break:keep-all">
-      <div style="font-size:16px;font-weight:900">📌 누름만 쓰실 건가요?</div>
-      <div style="font-size:13px;opacity:.85;line-height:1.6;margin:4px 0 10px">엄마 · 아들 · 우리 자기… 정해진 한 사람과 바탕화면 아이콘 하나로 바로 연결. <b>가입 없이</b> 시작해요.</div>
-      <button class="btn nuOnly" type="button" style="margin:0;background:#E4572E;color:#fff;border:none">누름만 쓸래요 · 가입 없이 시작</button>
-    </div>
     <div id="invited" style="display:none">
       <h1 class="h2" data-t="invLanding"></h1>
       <p class="lede" data-t="invWhat"></p>
@@ -150,6 +144,8 @@ body.center > footer{flex:0 0 100%;max-width:none !important;box-sizing:border-b
     <p class="note" data-t="firstTime"></p>
     <!-- 🔴 2026-09-15 — 소개로 돌아갈 길을 남겨둡니다. -->
     <p class="note"><a href="#" id="helloBack" style="color:inherit"></a></p>
+    <!-- 2026-12-21 누름만 쓰실 분: 큰 카드 → 아래 작은 줄 하나 -->
+    <button class="nuOnly nu-line" type="button">📌 누름만 쓸래요 · 가입 없이 시작 ›</button>
   </div>
 
   <!-- ── 복구 코드 ────────────────────────────────────── -->
@@ -197,6 +193,8 @@ const NEXT = new URLSearchParams(location.search).get('next');
 /* 🔴 2026-10-23 — 첫 화면을 부름 번호판으로 고른 분(이 폰)은 번호판으로 */
 function landing(){
   /* ⇆ 2026-11-24 갈림길 첫 화면이 켜져 있으면: 이 폰에서 고른 처음 화면으로 */
+  /* 2026-12-21 — 이 폰에서 직접 고른 첫 화면만 따릅니다. 고른 적 없으면 💬 대화 */
+  try { var bs = localStorage.getItem('burum_start'); if (!window.BURUM_SPLIT && bs === 'burum') return 'burum_home_dial.html'; if (!window.BURUM_SPLIT && bs === 'nureum') return 'nureum_home_dial.html'; } catch (e) {}
   try { if (window.BURUM_SPLIT) { var st = window.BURUM_START(); return st === 'burum' ? 'burum_home_dial.html' : st === 'nureum' ? 'nureum_home_dial.html' : 'burum_home_split.html'; } } catch (e) {}
   /* ☎ 2026-11-22 다이얼 첫 화면(burum_home_mode.js 스위치 · 이 폰의 선택) — 누름만 쓰는 분은 누름 다이얼 */
   try { if (window.BURUM_HOME === 'dial') return localStorage.getItem('burum_first_screen') === 'nureum' ? 'nureum_home_dial.html' : 'burum_home_dial.html'; } catch (e) {}
@@ -299,7 +297,8 @@ document.getElementById('ack').addEventListener('change', function(){
 document.getElementById('cont').addEventListener('click', function(){
   pendingCode = null;                                   // 정말로 사라집니다
   document.getElementById('codeOut').textContent = '';
-  goNext('alias_me.html');                        // 첫 별칭을 만들러 갑니다
+  try { sessionStorage.setItem('burum_new', '1'); } catch (e) {}   // 2026-12-21 첫 별칭을 만들면 바로 💬 대화로
+  goNext('alias_me.html#alias');                  // 첫 별칭을 만들러 갑니다(「나 › 내 별칭」이 바로 열림)
 });
 
 /* ── 처음 오신 분께 ────────────────────────────────────
@@ -333,6 +332,7 @@ document.getElementById('helloGo').addEventListener('click', function(){
   show('stepAuth');
   window.scrollTo(0, 0);
 });
+document.getElementById('helloLogin').addEventListener('click', function(){ markHello(); show('stepAuth'); window.scrollTo(0, 0); var n = document.getElementById('nick'); if (n) n.focus(); });
 document.getElementById('helloBack').addEventListener('click', function(e){
   e.preventDefault();
   show('stepHello');
@@ -359,7 +359,7 @@ if (AL.keyProblem) {
       if (u && !u.email && !u.phone) {
         if (/[?&]login=1/.test(location.search)) return;
         var nd = 'nureum.html';
-        try { if (window.BURUM_HOME === 'dial') nd = 'nureum_home_dial.html'; } catch (e) {}
+        try { if (window.NUREUM_HOME === 'dial') nd = 'nureum_home_dial.html'; } catch (e) {}
         try { if (window.BURUM_SPLIT) nd = window.BURUM_START() === 'nureum' ? 'nureum_home_dial.html' : 'burum_home_split.html'; } catch (e) {}   /* ⇆ 갈림길 */
         location.href = (NEXT && /^nureum/.test(NEXT)) ? NEXT : nd; return;
       }
@@ -370,7 +370,7 @@ if (AL.keyProblem) {
          광고를 보여주는 꼴이 됩니다. */
     /* ⇆ 2026-11-24 갈림길 첫 화면: 로그인 안 된 분도 먼저 부름 · 누름 고르기 */
     try { if (window.BURUM_SPLIT && !NEXT && !/[?&]login=1/.test(location.search)) { location.replace('burum_home_split.html'); return; } } catch (e) {}
-    if (!seenHello()) show('stepHello');
+    if (!seenHello() && !/[?&]login=1/.test(location.search)) show('stepHello');
   });
 }
 </script>
