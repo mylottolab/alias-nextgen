@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261208t"></script>
+<script src="alias_common.js?v=20261221a"></script>
 <script src="alias_call.js?v=20261121a"></script>
 <script>
 /* ⚠ alias_common.js 를 못 읽으면 화면이 텅 빕니다. 글씨를 채우는 것이
@@ -278,11 +278,8 @@ document.addEventListener("DOMContentLoaded", function(){
 <div id="popbg"></div>
 <div id="popmenu"></div>
 
-<nav class="tabbar">
-  <a href="alias_contacts.html" class="on" id="tabContacts"></a>
-  <a href="alias_calls.html" data-t="navCalls"></a>
-  <a href="alias_me.html" data-t="navMe"></a>
-</nav>
+<nav class="tabbar" data-on="talk"></nav>
+<script src="burum_tabs.js?v=20261221a"></script>   <!-- 2026-12-21 아래 탭 4개 (대화·전화·위브·나) -->
 
 <script>
 /* =====================================================================
@@ -479,9 +476,7 @@ function paint(){
 
   // 하단 탭에도 총합을 띄웁니다. 다른 탭에 있어도 눈에 띄게.
   const total = rows.reduce(function(a, r){ return a + (r.unread || 0); }, 0);
-  const tab = document.getElementById('tabContacts');
-  tab.innerHTML = AL.esc(AL.t('navContacts')) +
-    (total ? '<span class="tb-badge">' + AL.esc(total > 99 ? '99+' : total) + '</span>' : '');
+  if (window.BTabs) BTabs.badge('talk', total);   // 2026-12-21 아래 탭 4개
 
   if (!list.length) {
     box.innerHTML = '<div class="nores">' + AL.esc(AL.t('cntNoMatch')) + '</div>';
@@ -1070,6 +1065,6 @@ async function askFirstScreen(){
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') paintRequests(); });
 })();
 </script>
-<script src="weve_badge.js?v=20261221a" data-sec="weave_secretary.html" data-after=".tophead" defer></script>   <!-- 🤖 2026-12-20 위브가 받은 전화 N통 띠 -->
+<script src="weve_badge.js?v=20261221b" data-sec="weave_secretary.html" data-after=".tophead" data-nobeta="1" defer></script>   <!-- 🤖 2026-12-20 위브가 받은 전화 N통 띠 -->
 </body>
 </html>

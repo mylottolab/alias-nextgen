@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261208t"></script>
+<script src="alias_common.js?v=20261221a"></script>
 <script src="alias_call.js?v=20261121a"></script>
 <script src="alias_media.js?v=20260927a"></script>
 <script>
@@ -81,6 +81,14 @@ document.addEventListener("DOMContentLoaded", function(){
     <h1 class="h2" data-t="clHistory"></h1>
     <button class="toggle" id="grpBtn" data-t="clByFace"></button>
   </div>
+  <!-- 2026-12-21 「📞 전화」 탭 — 번호판 · 마주 보고 통역도 여기서 -->
+  <div class="ctab" style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px">
+    <a class="ctab-c on" id="ctRecent"></a>
+    <a class="ctab-c" href="burum_home_dial.html" id="ctDial"></a>
+    <a class="ctab-c" href="interp_face.html" id="ctFace"></a>
+  </div>
+  <style>.ctab-c{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;color:inherit}.ctab-c.on{background:var(--steel);border-color:var(--steel);color:#fff}</style>
+  <script>(function(){var en=AL.lang==='en';document.getElementById('ctRecent').textContent=en?'Recent':'최근 통화';document.getElementById('ctDial').textContent=en?'☎ Keypad':'☎ 번호판';document.getElementById('ctFace').textContent=en?'🌐 Face-to-face interpreter':'🌐 마주 보고 통역';})();</script>
 
   <!-- 📮 2026-11-21 음성사서함 — 내가 안 받은 전화에 남긴 음성 메시지(최근 30개) -->
   <div id="vmBox" hidden style="margin:6px 0 14px">
@@ -108,11 +116,8 @@ document.addEventListener("DOMContentLoaded", function(){
   </div>
 </div>
 
-<nav class="tabbar">
-  <a href="alias_contacts.html" data-t="navContacts"></a>
-  <a href="alias_calls.html" class="on" data-t="navCalls"></a>
-  <a href="alias_me.html" data-t="navMe"></a>
-</nav>
+<nav class="tabbar" data-on="call"></nav>
+<script src="burum_tabs.js?v=20261221a"></script>   <!-- 2026-12-21 아래 탭 4개 (대화·전화·위브·나) -->
 
 <script>
 /* =====================================================================

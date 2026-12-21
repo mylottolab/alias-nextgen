@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261208t"></script>
+<script src="alias_common.js?v=20261221a"></script>
 <script src="burum_home_mode.js?v=20261124b"></script>
 <script src="burum_partner_ref.js?v=20261029"></script>
 <!-- 🔴 2026-09-13 — 사진 압축(AL.compressImage)이 여기 있습니다 -->
@@ -372,11 +372,8 @@ document.addEventListener("DOMContentLoaded", function(){
 
 </div>
 
-<nav class="tabbar">
-  <a href="alias_contacts.html" data-t="navContacts"></a>
-  <a href="alias_calls.html" data-t="navCalls"></a>
-  <a href="alias_me.html" class="on" data-t="navMe"></a>
-</nav>
+<nav class="tabbar" data-on="me"></nav>
+<script src="burum_tabs.js?v=20261221a"></script>   <!-- 2026-12-21 아래 탭 4개 (대화·전화·위브·나) -->
 
 <script>
 /* =====================================================================

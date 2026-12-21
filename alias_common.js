@@ -824,7 +824,7 @@ AL.STR = {
   errNotLoggedIn: { kr:'로그인이 필요합니다.', en:'You need to sign in.' },
 
   /* 연락처 (alias_contacts.html) */
-  cntTitle:   { kr:'연락처', en:'Contacts' },
+  cntTitle:   { kr:'대화', en:'Chats' },   // 2026-12-21 아래 탭 「💬 대화」와 같은 이름
   cntEmpty:   { kr:'아직 연결된 사람이 없습니다.\n초대를 보내거나 받아보세요.',
                 en:'Nobody is connected yet.\nSend or accept an invite.' },
   cntUnnamed: { kr:'(이름 없음)', en:'(no name)' },

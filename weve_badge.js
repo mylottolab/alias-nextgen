@@ -12,6 +12,7 @@
   var me = document.currentScript;
   var SEC = (me && me.getAttribute('data-sec')) || 'weave_secretary.html';
   var AFTER = me && me.getAttribute('data-after');
+  var NOBETA = !!(me && me.getAttribute('data-nobeta'));   // 2026-12-21 아래 탭에 🤖 위브가 있는 화면은 바로가기 띠를 안 띄웁니다
   var EN = function () { return !!(window.AL && AL.lang === 'en'); };
   var T = function (ko, en) { return EN() ? en : ko; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -75,7 +76,7 @@
   function refresh() {
     rpc('sec_unseen').then(function (r) {
       data = r || { n: 0 };
-      if (!data.n && !data.beta) { if (bar) { bar.remove(); bar = null; } return; }
+      if (!data.n && (!data.beta || NOBETA)) { if (bar) { bar.remove(); bar = null; } return; }
       if (!bar) {
         if (!document.getElementById('wvbCss')) { var s = document.createElement('style'); s.id = 'wvbCss'; s.textContent = css; document.head.appendChild(s); }
         bar = document.createElement('button'); bar.type = 'button'; bar.className = 'wvb'; bar.setAttribute('data-noi18n', '');

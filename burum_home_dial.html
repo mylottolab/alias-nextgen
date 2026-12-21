@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261208t"></script>
+<script src="alias_common.js?v=20261221a"></script>
 <script src="dialhome.js?v=20261208a"></script>
 <style>
 /* ☎ 부름 다이얼 첫 화면 (2026-11-22) — 다이얼 모양 · 돌리기는 dialhome.js(와파 · 부름 · 누름 · 바로너 공용)
@@ -116,7 +116,7 @@
 })();
 </script>
 <script src="whatsnew.js?v=20261220a" data-app="burum" data-after=".bhead" defer></script>
-<script src="weve_badge.js?v=20261221a" data-sec="weave_secretary.html" data-after=".bhead" defer></script>   <!-- 🤖 2026-12-20 위브가 받은 전화 N통 띠 -->
+<script src="weve_badge.js?v=20261221b" data-sec="weave_secretary.html" data-after=".bhead" defer></script>   <!-- 🤖 2026-12-20 위브가 받은 전화 N통 띠 -->
 <script>/* ⇆ 2026-11-24 갈림길 첫 화면이 켜져 있으면 위쪽에 [⇆ 부름 · 누름] — 다른 쪽으로 넘어가거나 처음 화면 바꾸기 */
 (function(){ if (!window.BURUM_SPLIT) return; var en = window.AL && AL.lang === 'en';
   var a = document.createElement('a'); a.href = 'burum_home_split.html'; a.id = 'splitPill';
@@ -125,5 +125,7 @@
   var h = document.querySelector('.bhead'); if (!h) return; var ref = h.querySelector('#bWho'); a.style.marginLeft = 'auto'; h.appendChild(a); if (ref) { ref.style.marginLeft = '8px'; ref.style.flex = '1'; h.insertBefore(ref, a); }
 })();</script>
 <script src="weave_interp_entry.js?v=20261220a" charset="utf-8" defer data-url="https://azredlrnvsssfjytaotb.supabase.co" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6cmVkbHJudnNzc2ZqeXRhb3RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0MDg1MjgsImV4cCI6MjEwMzk4NDUyOH0.2gTxzr54vRSZzFnyhLSd1Imv3OnwRBQs925CYeXdonI" data-after="#dial"></script>
+<nav class="tabbar" data-on="call"></nav>
+<script src="burum_tabs.js?v=20261221a"></script>   <!-- 2026-12-21 아래 탭 4개 -->
 </body>
 </html>
