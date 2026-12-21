@@ -980,7 +980,7 @@ async function askFirstScreen(){
   await reload();
 
   AL.showPlanBar();   // 🔴 2026-09-14 — 체험·만료 띠
-  try { askFirstScreen(); } catch (e) {}   // 🔴 2026-10-23 첫 화면 고르기(한 번만)
+  /* 2026-12-21 단순화 — 첫 화면은 💬 대화로 정했으므로 「번호판으로 할까요?」 상자는 더 묻지 않습니다(「나 › 알림 · 첫 화면」에서 고름) */
   AL.showDeletionBar();   // 🔴 2026-09-22 — 삭제 예약이면 알림
   AL.showPushBar();   // 🔴 2026-09-15 — 전화를 못 받는 상태면 알립니다
   AL.showExpiringBar();   // 🔴 2026-09-19 — 곧 지워질 녹음
