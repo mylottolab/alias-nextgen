@@ -43,7 +43,10 @@
       <div class="nu-colors" id="colors"></div>
     </div>
     <!-- 🔴 2026-11-23 — 사진 · 인사 영상도 처음에 같이(선택). 핫라인 설정 안의 것은 그대로 -->
-    <div id="media"></div>
+    <details class="nu-opt" style="border:1px solid rgba(128,128,128,.3);border-radius:16px;padding:12px 14px">
+      <summary style="font-weight:800;cursor:pointer">📷 사진 · 인사 영상 넣기 <span style="font-weight:600;opacity:.65">(선택 · 나중에 해도 돼요)</span></summary>
+      <div id="media" style="margin-top:10px"></div>
+    </details>
     <div id="meBox" class="nu-hidden">
       <label class="nu-lbl" for="meName">상대에게 보일 내 이름</label>
       <input class="nu-in" id="meName" maxlength="20" placeholder="예: 큰아들" autocomplete="off">

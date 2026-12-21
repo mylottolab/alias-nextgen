@@ -13,7 +13,7 @@
   try { var l = localStorage.getItem('burum_home_mode'); if (l === 'dial' || l === 'classic') m = l; } catch (e) {}
   window.BURUM_HOME = m;
   /* 2026-12-21 누름은 그대로 ☎ 다이얼 첫 화면(누름 정리는 따로) */
-  var nm = ALL_OLD; try { var l2 = localStorage.getItem('burum_home_mode'); if (l2 === 'dial' || l2 === 'classic') nm = l2; } catch (e) {}
+  var nm = 'classic';   // 2026-12-21 누름도 단순화 — 첫 화면은 사람 아이콘 목록(nureum.html). 다이얼은 고른 폰만 try { var l2 = localStorage.getItem('burum_home_mode'); if (l2 === 'dial' || l2 === 'classic') nm = l2; } catch (e) {}
   window.NUREUM_HOME = nm;
   /* ⇆ 2026-11-24 부름 · 누름 갈림길 첫 화면(burum_home_split.html) — 모든 분은 SPLIT_ALL=true, 이 폰만: 갈림길 화면 ?try=1 / ?try=0
      앱을 열면 처음에: burum_start = 'split'(갈림길) | 'burum'(부름 다이얼) | 'nureum'(누름 다이얼) — 갈림길 화면 아래에서 고름 */

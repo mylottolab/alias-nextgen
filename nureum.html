@@ -11,7 +11,7 @@
 <script src="alias_common.js?v=20261221b"></script>
 <script src="alias_qr.js?v=20261123a"></script>
 <script src="nureum.js?v=20261208c"></script>
-<script src="burum_home_mode.js?v=20261221b"></script>
+<script src="burum_home_mode.js?v=20261221c"></script>
 <script>
 /* ☎ 2026-11-22 — 누름만 쓰는 분 · 다이얼 첫 화면이면 다이얼로 ([전체 라인 보기]는 ?list=1 로 와서 그대로) */
 try { if (window.NUREUM_HOME === 'dial' && localStorage.getItem('burum_first_screen') === 'nureum' && !/[?&]list=1/.test(location.search)) location.replace('nureum_home_dial.html'); } catch (e) {}
@@ -31,9 +31,8 @@ try { if (window.NUREUM_HOME === 'dial' && localStorage.getItem('burum_first_scr
   <p id="empty" class="nu-sub nu-hidden" style="text-align:center;padding:18px 0">아직 라인이 없습니다.<br>아래 [새 라인 만들기]로 시작하세요.</p>
 
   <div id="err" class="nu-err" role="alert"></div>
-  <!-- 🔴 2026-11-14 안심 긴급 -->
-  <a class="nu-btn" href="sos.html" style="background:linear-gradient(135deg,#E02424,#FF5A4F);box-shadow:0 6px 16px rgba(224,36,36,.3)">🆘 안심 긴급 · 보호자에게 바로 알림</a>
   <div class="nu-mini">
+  <a class="nu-btn" href="sos.html" style="background:linear-gradient(135deg,#E02424,#FF5A4F);color:#fff;text-decoration:none">🆘 안심 긴급</a>   <!-- 2026-12-21 큰 띠 → 작은 단추 -->
   <a class="nu-btn line" id="dialBtn" href="#" hidden style="text-decoration:none">☎ 다이얼 첫 화면</a>
   <a class="nu-btn" id="toBurum" href="alias_contacts.html" style="background:linear-gradient(180deg,#22A45D,#1E7A4C);color:#fff;border:0;box-shadow:0 4px 12px rgba(30,122,76,.3)">💬 부름 메신저</a>
   </div>
@@ -44,13 +43,21 @@ try { if (window.NUREUM_HOME === 'dial' && localStorage.getItem('burum_first_scr
   </div>
   <!-- 🔴 2026-11-01 — 누름만 쓰다가 부름(메신저)도 쓰고 싶을 때 -->
 
+  <!-- 2026-12-21 단순화 — 큰 단추는 두 개만. 나머지는 아래 작은 글씨 줄 -->
   <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
     <a class="nu-btn" href="nureum_new.html">＋ 새 라인 만들기</a>
     <a class="nu-btn ghost" href="nureum_join.html">받은 코드 · QR로 짝 맺기</a>
-    <button class="nu-btn line" id="scanCard" type="button">🖨 QR 카드 찍기</button>
-    <a class="nu-btn ghost" href="nureum_guide.html">📖 사용설명서</a>   <!-- 🔴 2026-12-08 -->
-    <a class="nu-btn ghost" href="nureum_features.html">📘 전체 기능 소개</a>
+    <div class="nu-links">
+      <button type="button" id="scanCard">🖨 QR 카드 찍기</button>
+      <a href="nureum_guide.html">📖 사용설명서</a>
+      <a href="nureum_features.html">📘 전체 기능</a>
+    </div>
   </div>
+  <style>
+  .nu-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:4px}
+  .nu-links a,.nu-links button{background:none;border:0;padding:8px 2px;font:inherit;font-size:14.5px;font-weight:800;color:var(--nu-sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .nu-mini{margin-top:4px}
+  </style>
 </div>
 
 <script>
