@@ -50,6 +50,11 @@ summary{ font-weight:800; cursor:pointer; }
 <div class="err" id="err"></div>
 <div class="okm" id="okm"></div>
 <div class="cards" id="cards"></div>
+<!-- 🎁🛠 2026-12-24 웹 선물 「위브에 맡기기」 — 받는 분 아이디로 대신 붙이기 (phoneplusone/sql/ppo_14_web_gift.sql) -->
+<h2>🎁 선물 대신 붙이기 (발송 · 장착 서비스)</h2>
+<p class="small">웹에서 선물을 산 분이 「🛠 받는 분이 휴대폰을 잘 못 다루세요」로 맡긴 것입니다. 메모를 보고 받는 분의 폰플러스원 <b>아이디</b>를 넣어 [붙이기]. 전화로 부탁받은 상품권은 맨 아래 칸에 번호를 넣어 붙입니다.</p>
+<div class="tbl" style="max-height:340px"><table><thead><tr><th>맡긴 날</th><th>상품 · 보낸 분</th><th>메모</th><th>상품권 · 붙이기</th></tr></thead><tbody id="greq"><tr><td colspan="4" class="small">불러오는 중…</td></tr></tbody></table></div>
+<div class="bar"><input id="gCode" placeholder="상품권 번호 PPO1-…"><input id="gLogin" placeholder="받는 분 아이디"><button type="button" id="gGo">붙이기</button></div>
 <h2>📶 지금 쓰고 있는 요금제</h2>
 <div class="plans" id="plans"></div>
 <div class="cards" id="cards2"></div>
@@ -85,8 +90,28 @@ function sku(p){
 }
 function err(t){ el('err').textContent = t; el('err').style.display = t ? 'block' : 'none'; }
 function okm(t){ el('okm').textContent = t; el('okm').style.display = t ? 'block' : 'none'; }
+async function greq(){
+  const r = await AL.sb.rpc('admin_ppo_gift_requests');
+  if (r.error) { el('greq').innerHTML = '<tr><td colspan="4" class="small">' + (/admin_ppo_gift|function|PGRST202/.test(r.error.message + r.error.code) ? '부름 서버에서 ppo_14_web_gift.sql 을 Run 하면 보입니다.' : esc(r.error.message)) + '</td></tr>'; return; }
+  const L = r.data || [];
+  el('greq').innerHTML = L.length ? L.map((g) => '<tr><td>' + esc(String(g.created_at || '').slice(0, 10)) + '</td><td><b>' + esc(g.sku) + (g.qty > 1 ? ' × ' + g.qty : '') + '</b><br>' + esc(g.sender || '') + '<br><span class="small">' + esc(g.email || '') + '</span></td>' +
+    '<td>' + esc(g.memo || '') + '</td><td>' + (g.voucher ? '<span class="small">' + esc(g.voucher) + '</span><br>' : '') +
+    (g.status !== 'completed' ? '<span class="small">결제 ' + esc(g.status) + '</span>'
+      : g.v_status === 'redeemed' ? '✅ 붙음' + (g.done_at ? ' (위브)' : ' (받는 분)')
+      : '<input data-l="' + esc(g.voucher) + '" placeholder="받는 분 아이디" style="width:130px"> <button type="button" data-g="' + esc(g.voucher) + '">붙이기</button>') + '</td></tr>').join('')
+    : '<tr><td colspan="4" class="small">맡긴 선물이 없습니다.</td></tr>';
+}
+async function ginstall(code, login){
+  if (!code || !login) return err('상품권 번호와 받는 분 아이디를 넣어 주세요.');
+  const r = await AL.sb.rpc('admin_ppo_gift_install', { p_code: code, p_login: login });
+  if (r.error) return err(r.error.message);
+  if (!r.data || !r.data.ok) return err('붙이지 못했습니다: ' + ({ no_user: '그 아이디가 없습니다', no_code: '없는 상품권 번호', used: '이미 등록된 상품권', void: '취소 · 환불된 상품권', number_later: '번호 선물은 아직' }[r.data && r.data.error] || (r.data && r.data.error) || ''));
+  err(''); okm('붙였습니다: ' + login); greq();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; const c = b.dataset.g; ginstall(c, (document.querySelector('[data-l="' + c + '"]') || {}).value); });
+el('gGo').onclick = () => ginstall(el('gCode').value.trim(), el('gLogin').value.trim());
 async function load(){
-  err('');
+  err(''); greq();
   const r = await AL.sb.rpc('admin_ppo_report', { p_from: el('from').value || null, p_to: el('to').value || null });
   if (r.error) return err(/not_admin/.test(r.error.message) ? '관리자 권한이 없는 계정입니다.' : /admin_ppo_report|function|PGRST202/.test(r.error.message + r.error.code) ? '서버에 폰플러스원 관리 함수가 아직 없습니다. ppo_13_admin.sql 을 부름 서버에서 Run 해 주세요.' : r.error.message);
   D = r.data; el('from').value = D.from; el('to').value = D.to;
