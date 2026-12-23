@@ -900,6 +900,7 @@ AL.STR = {
   plBonus:      { kr:'지금 구매하면 1개월 더', en:'Buy now and get 1 extra month' },
   plOver:       { kr:'이용권이 끝났습니다 · 받기만 됩니다',
                   en:'Your plan has ended · you can still receive' },
+  plNone:       { kr:'이용권이 없어 받기만 됩니다', en:'No plan yet · you can still receive' },   // 🔴 2026-12-23 산 적 없는 분께 「끝났습니다」 대신
   plBuy:        { kr:'구매', en:'Buy' },
   plExtend:     { kr:'연장', en:'Extend' },
 
@@ -2384,7 +2385,7 @@ AL.showPlanBar = async function(where){
 
   } else {
     cls = 'over';
-    msg = AL.t('plOver');
+    msg = AL.t(p.until ? 'plOver' : 'plNone');
     btn = AL.t('plBuy');
   }
 

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261223a"></script>
+<script src="alias_common.js?v=20261223b"></script>
 <script src="burum_home_mode.js?v=20261221c"></script>
 <script src="burum_partner_ref.js?v=20261029"></script>
 <!-- 🔴 2026-09-13 — 사진 압축(AL.compressImage)이 여기 있습니다 -->
@@ -940,7 +940,7 @@ async function paintPlanRow(){
         (p.bonus_ready ? ' · ' + AL.t('plBonus') : '');
       go.textContent = AL.t('plBuy');
     } else {
-      now.textContent = AL.t('plOver');
+      now.textContent = AL.t(p.until ? 'plOver' : 'plNone');
       go.textContent = AL.t('plBuy');
     }
   } catch (e) { console.warn('[plan] 이용권을 못 읽었습니다', e); }
