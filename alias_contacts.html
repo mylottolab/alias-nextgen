@@ -128,6 +128,8 @@ document.addEventListener("DOMContentLoaded", function(){
 details.legend.moved{margin-top:18px;opacity:.85}
 /* 🔴 2026-12-23 이름을 하나만 쓰는 분께는 「나: ○○」 와 「이름이 왜 셋인가요?」 를 보이지 않습니다 */
 .onename .cmine,.onename .mymark,.onename details.legend{display:none!important}
+/* 🔴 2026-12-23 아직 이어진 사람이 없을 때는 검색 · 묶어 보기 · 정렬 · 동시통보 · 단체방을 숨깁니다(쓸 일이 없고 처음 오신 분을 헷갈리게 합니다) */
+.nobody .tools,.nobody .sortrow,.nobody #qcCast,.nobody #qcRoom{display:none!important}
 </style>
 <style>
 /* 🔴 2026-09-16 — 이름 옆 작은 내 얼굴표
@@ -490,7 +492,9 @@ function paint(){
   const box = document.getElementById('list');
   const list = visible();
 
+  document.body.classList.toggle('nobody', !rows.length);   // 🔴 2026-12-23
   if (!rows.length) {
+    document.body.classList.add('onename');
     box.innerHTML = '<div class="empty">' + AL.esc(AL.t('cntEmpty')) + '</div>';
     document.getElementById('twin').classList.remove('show');
     return;

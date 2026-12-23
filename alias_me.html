@@ -1022,8 +1022,8 @@ async function paintStorageRow(){
       host.innerHTML = '<div style="border-radius:16px;padding:15px 15px 6px;margin:0 0 18px;background:rgba(242,201,76,.10);border:2px solid rgba(242,201,76,.65);word-break:keep-all;line-height:1.6">' +
         '<div style="font-size:18px;font-weight:900;margin:0 0 12px">🧭 ' + L('처음 오셨나요? 이 화면에서는 이것만 하시면 됩니다', 'New here? This is all you need to do') + '</div>' +
 
-        step(1, !has, has) + '<b style="font-size:16px">' + L('상대에게 보일 내 기본 별칭을 정하세요', 'Choose your main alias — the name people will see') + '</b><br>' +
-          (has ? '<span style="font-size:14px">' + L('✅ 별칭 <b>' + AL.esc(al[0].display_name || al[0].name || '') + '</b> 이(가) 준비되었습니다.', '✅ Your alias <b>' + AL.esc(al[0].display_name || al[0].name || '') + '</b> is ready.') + '</span>'
+        step(1, !has, has) + '<b style="font-size:16px">' + L('상대에게 보일 내 이름을 정하세요', 'Choose the name people will see') + '</b><br>' +
+          (has ? '<span style="font-size:14px">' + L('✅ 상대에게 보이는 이름: <b>' + AL.esc(al[0].display_name || al[0].name || '') + '</b>', '✅ Your alias <b>' + AL.esc(al[0].display_name || al[0].name || '') + '</b> is ready.') + '</span>'
                : '<span style="font-size:14px">' + L('아래 <b>별칭 만들기</b> 칸에 이름(예: 김사장 · 철수아빠)을 적고 <b>[별칭 만들기]</b> 단추를 누르세요.', 'Type a name under <b>Create alias</b> below and tap <b>[Create alias]</b>.') + '</span>' +
                  '<br><button type="button" id="fgGo" style="margin:8px 0 0;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;border:none;background:#F2C94C;color:#1b1b1b">' + L('▼ 별칭 만들러 가기', '▼ Go to Create alias') + '</button>') +
         '</div></div>' +
