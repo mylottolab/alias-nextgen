@@ -55,7 +55,8 @@
     '#mmList .t{flex:1;min-width:0}#mmList b{display:block;font-size:16px}#mmList small{display:block;font-size:12.5px;opacity:.68;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#mmList .ar{opacity:.45;font-size:20px}' +
     '#mmBack{display:flex;align-items:center;gap:8px;margin:0 0 6px}#mmBack button{background:none;border:0;color:var(--steel,#5b8def);font:inherit;font-weight:800;font-size:15px;padding:6px 0;cursor:pointer}#mmBack b{font-size:18px}' +
-    '.mm-g > .sect:first-child{margin-top:4px}#nureumEntry{display:none!important}';   /* 누름은 메뉴 안에 있습니다 */
+    '.mm-g > .sect:first-child{margin-top:4px}#nureumEntry{display:none!important}' +
+    '#firstGuide[hidden]{display:none!important}';   /* 🔴 2026-12-23 처음 안내는 늦게 그려지며 display 를 직접 켜서 hidden 이 안 먹었습니다 → 메뉴를 열면 늘 위에 떴습니다 */   /* 누름은 메뉴 안에 있습니다 */
   document.head.appendChild(css);
 
   function txt(id) { var e = document.getElementById(id); return e ? (e.textContent || '').trim() : ''; }
