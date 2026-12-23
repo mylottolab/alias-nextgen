@@ -757,7 +757,7 @@ AL.STR = {
   invExp7d:    { kr:'일주일', en:'One week' },
   invExp30d:   { kr:'한 달', en:'One month' },
   invExpNever: { kr:'기한 없음', en:'No expiry' },
-  invMake:     { kr:'초대 만들기', en:'Create invite' },
+  invMake:     { kr:'📤 초대 링크 만들기', en:'📤 Create invite link' },
   qrShow:      { kr:'QR 보여주기', en:'Show QR' },
   qrScan:      { kr:'QR 찍기', en:'Scan QR' },
   qrTitle:     { kr:'마주 보고 찍으세요', en:'Point the camera at it' },
@@ -781,7 +781,7 @@ AL.STR = {
   invCopied:   { kr:'주소를 복사했습니다. 카톡이나 문자에 붙여넣어 보내세요.',
                  en:'Link copied. Paste it into a message to send.' },
   invShareSys: { kr:'다른 앱으로 보내기', en:'Share' },
-  invWillSee:  { kr:'이 초대를 쓰면 상대는 나를 "{face}" 로 봅니다.',
+  invWillSee:  { kr:'이 초대로 이어지는 상대에게 보일 내 이름: {face}',   // 🔴 2026-12-23 「"김사장" 로」 조사 틀림
                  en:'Whoever uses this invite will see you as "{face}".' },
   invMadeTtl:  { kr:'초대를 만들었습니다', en:'Invite created' },
   invCodeCap:  { kr:'초대 코드', en:'Invite code' },
@@ -4719,7 +4719,7 @@ AL.topBar = async function(){
     if (SKIP.indexOf(page) >= 0 && !acctOnly) return;
     if (page.indexOf('nureum') === 0 || page === 'sos.html' || page === 'support.html') return;   // 🔴 2026-10-30 — 누름 화면은 따로 꾸밉니다
     var wrap = document.querySelector('.wrap') || document.querySelector('.phwrap') || document.body;
-    var tabbed = document.body.classList.contains('tabbed');
+    var tabbed = document.body.classList.contains('tabbed') || !!document.querySelector('nav.tabbar[data-on]');   // 🔴 2026-12-23 탭 스크립트보다 먼저 불려도 알아보게
     /* MyPage · 로그아웃을 붙일 화면: 아래 탭 화면 + 대화 · 전화번호부 · 부름번호 · 동시통보 */
     var wantAcct = tabbed || acctOnly || ['alias_number.html', 'burum_bcast.html'].indexOf(page) >= 0;
     var en = AL.lang === 'en';
@@ -4767,7 +4767,7 @@ AL.topBar = async function(){
 
     /* 🔴 2026-10-05 — [❓ 사용법] 사용설명서(한국어 · 영어)
        🔴 2026-12-08 계정 단추가 붙는 화면에서는 「☰ 메뉴」 안으로 (위쪽이 세 줄이던 것을 한 줄로) */
-    var menuMode = wantAcct && !acctOnly && page !== 'alias_phone.html';
+    var menuMode = wantAcct && (page === 'alias_phone.html' ? tabbed : !acctOnly);   // 🔴 2026-12-23 번호판도 아래 탭이 붙으면 「☰ 메뉴」 하나로
     if (!menuMode) bar.appendChild(mk(en ? '❓ Guide' : '❓ 사용법', function(){
       location.href = 'burum_guide.html?lang=' + (en ? 'en' : 'ko');
     }));
@@ -4784,6 +4784,7 @@ AL.topBar = async function(){
     }
 
     /* 연락처 · 통화 기록 · 나 — MyPage · 로그인/로그아웃 (2026-10-01) · 2026-10-19 대화 · 전화번호부 · 부름번호 · 동시통보에도 */
+    menuMode = wantAcct && (page === 'alias_phone.html' ? tabbed : !acctOnly);   // 🔴 2026-12-23 위 계산은 !acctOnly 안에 있어 번호판에서는 안 돌았습니다
     if (wantAcct && menuMode) {
       var sessM = null; try { sessM = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
       var mb = mk(en ? '☰ Menu' : '☰ 메뉴', function(){ AL.topMenu(sessM); });
@@ -4819,7 +4820,7 @@ AL.topBar = async function(){
       bar.appendChild(acct);
     }
     /* 🔴 2026-10-21 전화번호부: 계정 줄 위에 [‹ 연락처] (처음 화면으로) */
-    if (page === 'alias_phone.html') {
+    if (page === 'alias_phone.html' && !tabbed) {   // 🔴 2026-12-23 아래 탭이 있으면 [앱 메인으로] · [내 정보] · [누름] · [로그아웃] 줄은 쓰지 않습니다
       var back = document.createElement('div');
       back.style.cssText = 'display:flex;gap:8px;padding:6px 10px 0';
       var bk = mk(en ? '‹ Contacts' : '‹ 연락처', function(){ location.href = 'alias_contacts.html'; });
