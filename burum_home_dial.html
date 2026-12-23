@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261221b"></script>
+<script src="alias_common.js?v=20261223a"></script>
 <script src="dialhome.js?v=20261208a"></script>
 <style>
 /* ☎ 부름 다이얼 첫 화면 (2026-11-22) — 다이얼 모양 · 돌리기는 dialhome.js(와파 · 부름 · 누름 · 바로너 공용)
@@ -50,7 +50,7 @@
 
   var sess = await AL.requireLogin(); if (!sess) return;
   var u = sess.user || {}, md = u.user_metadata || {};
-  var nick = md.nickname || (u.email ? decodeURIComponent(String(u.email).split('@')[0]) : '');
+  var nick = md.ID || (u.email ? decodeURIComponent(String(u.email).split('@')[0]) : '');
   document.getElementById('bName').textContent = T('부름', 'Burum');
   document.getElementById('bWho').textContent = nick ? nick + T('님', '') : '';
 
@@ -64,7 +64,7 @@
     '3': { ico:'🕘', t:T('통화 기록', 'Call log'), d:T('걸고 받은 전화 · 녹음 · 음성사서함', 'Calls, recordings, voicemail'), url:'alias_calls.html',
            info:T('걸고 받은 전화, 부재중 · 거절, 통화 녹음과 음성사서함을 봅니다.', 'Calls made and received, missed and declined, recordings and voicemail.'),
            steps:[T('맨 위에서 음성사서함을 들어요', 'Listen to voicemail at the top'), T('기록을 누르면 다시 걸 수 있어요', 'Tap a call to call back'), T('녹음한 통화는 ▶ 로 듣고 내려받기', 'Play or download recordings')] },
-    '4': { ico:'🤝', t:T('사람 잇기', 'Connect people'), d:b.req ? T('받은 연결 요청 ' + b.req + '건', b.req + ' request(s) waiting') : T('초대 · QR · 닉네임 요청', 'Invite, QR, nickname request'),
+    '4': { ico:'🤝', t:T('사람 잇기', 'Connect people'), d:b.req ? T('받은 연결 요청 ' + b.req + '건', b.req + ' request(s) waiting') : T('초대 · QR · 아이디 요청', 'Invite, QR, ID request'),
            url: b.req ? 'alias_contacts.html' : 'alias_invite.html', badge:b.req,
            info:T('관계마다 다른 별칭으로 사람을 잇습니다. 전화번호는 서로 보이지 않습니다.', 'Connect with a different alias for each relationship. Phone numbers stay hidden.'),
            steps:[T('쓸 별칭과 메모를 정해 초대를 만드세요', 'Make an invite with the alias to use'), T('링크를 보내거나 QR을 보여 주세요', 'Send the link or show the QR'), T('상대가 수락하면 연락처에 생깁니다 (받은 요청은 수락 · 거절)', 'Once accepted, they appear in contacts (accept or decline requests)')] },

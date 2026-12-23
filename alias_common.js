@@ -79,8 +79,8 @@ AL.STR = {
      ⚠ 이걸 안 알리면 손님은 **전화가 안 오는 줄도 모릅니다.**
        상대는 계속 걸고, 손님은 왜 연락이 없나 싶습니다.
        기능을 막는 게 아니라 알려드리는 것입니다. */
-  outAsk:     { kr:'로그아웃 하시겠습니까?\n\n⚠ 로그아웃하면 이 폰으로 전화를 받을 수 없습니다. 다시 로그인하시면 그대로 받습니다.\n\n다시 들어오시려면 닉네임과 비밀번호가 필요합니다.',
-                en:'Sign out?\nYou will need your nickname and password to return.' },
+  outAsk:     { kr:'로그아웃 하시겠습니까?\n\n⚠ 로그아웃하면 이 폰으로 전화를 받을 수 없습니다. 다시 로그인하시면 그대로 받습니다.\n\n다시 들어오시려면 아이디와 비밀번호가 필요합니다.',
+                en:'Sign out?\nYou will need your ID and password to return.' },
 
   /* 하단 탭 */
   navContacts: { kr:'연락처', en:'Contacts' },
@@ -680,14 +680,14 @@ AL.STR = {
   /* 로그인 (alias_auth.html) */
   tagline:   { kr:'번호가 없는 전화입니다.\n초대를 받은 사람만 연결됩니다.',
                en:'A phone without numbers.\nOnly people you invite can reach you.' },
-  nickLabel: { kr:'닉네임', en:'Nickname' },
-  nickHint:  { kr:'2~20자. 영문 소문자, 숫자, 한글, - _ 만 씁니다.\n상대에게는 보이지 않습니다.',
-               en:'2-20 characters. Lowercase letters, numbers, Korean, - and _ only.\nNobody else sees this.' },
+  nickLabel: { kr:'아이디', en:'ID' },
+  nickHint:  { kr:'2~20자. 영문 소문자, 숫자, 한글, - _ 만 씁니다.\n가입 · 로그인에 씁니다. 알려 주면 상대가 나를 찾아 연결을 요청할 수 있어요.\n비밀번호는 누구에게도 알려 주지 마세요.',
+               en:'2-20 characters. Lowercase letters, numbers, Korean, - and _ only.\nUsed to sign up and log in. Share it and people can find you and ask to connect.\nNever share your password.' },
   pwLabel:   { kr:'비밀번호', en:'Password' },
   pwHint:    { kr:'8자 이상', en:'At least 8 characters' },
   goBtn:     { kr:'시작하기', en:'Continue' },
-  firstTime: { kr:'처음 쓰는 닉네임이면 계정이 새로 만들어집니다.',
-               en:'A new nickname creates a new account.' },
+  firstTime: { kr:'처음 쓰는 아이디면 계정이 새로 만들어집니다.',
+               en:'A new ID creates a new account.' },
 
   /* 초대를 받고 처음 들어온 사람에게 */
   invLanding:  { kr:'누군가 당신을 초대했습니다', en:'Someone invited you' },
@@ -708,13 +708,13 @@ AL.STR = {
   ackText:   { kr:'적어뒀습니다. 다시 볼 수 없다는 것을 이해합니다.',
                en:'I wrote it down. I understand it cannot be shown again.' },
   contBtn:   { kr:'계속', en:'Continue' },
-  errNickShort:{ kr:'닉네임은 2자 이상이어야 합니다.', en:'Nickname must be at least 2 characters.' },
-  errNickLong: { kr:'닉네임은 20자를 넘을 수 없습니다.', en:'Nickname cannot exceed 20 characters.' },
+  errNickShort:{ kr:'아이디는 2자 이상이어야 합니다.', en:'ID must be at least 2 characters.' },
+  errNickLong: { kr:'아이디는 20자를 넘을 수 없습니다.', en:'ID cannot exceed 20 characters.' },
   errNickChar: { kr:'쓸 수 없는 글자가 있습니다: {bad}\n영문 소문자, 숫자, 한글, - _ 만 씁니다.',
                  en:'These characters cannot be used: {bad}\nOnly lowercase letters, numbers, Korean, - and _.' },
   errPwShort:  { kr:'비밀번호는 8자 이상이어야 합니다.', en:'Password must be at least 8 characters.' },
-  errWrongPw:  { kr:'이미 쓰이는 닉네임인데 비밀번호가 맞지 않습니다.',
-                 en:'That nickname is taken and the password does not match.' },
+  errWrongPw:  { kr:'이미 쓰이는 아이디인데 비밀번호가 맞지 않습니다.',
+                 en:'That ID is taken and the password does not match.' },
   errNoSession:{ kr:'계정은 만들어졌는데 로그인이 안 됐습니다.\nAuthentication → Email → Confirm email 이 꺼져 있는지 확인하세요.',
                  en:'The account was created but sign-in did not complete.\nCheck that Confirm email is turned off.' },
   errSaveCode: { kr:'복구 코드를 저장하지 못했습니다. 계속하지 마시고 알려주세요.',
@@ -913,15 +913,15 @@ AL.STR = {
   dlGone2:      { kr:'모든 녹음·녹화 — 상대 쪽에서도 함께 지워집니다',
                   en:'All recordings — they are removed for the other person too' },
   dlGone3:      { kr:'남은 이용권 기간', en:'Any time left on your plan' },
-  dlGone4:      { kr:'로그인 계정 — 같은 닉네임으로 다시 들어올 수 없습니다',
-                  en:'Your login — you will not be able to sign in with this nickname again' },
+  dlGone4:      { kr:'로그인 계정 — 같은 아이디로 다시 들어올 수 없습니다',
+                  en:'Your login — you will not be able to sign in with this ID again' },
   dlStayTtl:    { kr:'남는 것', en:'What remains' },
   dlStay1:      { kr:'주고받은 메시지는 상대의 대화창에 "떠난 사람" 으로 남습니다. 누구였는지는 남지 않습니다.',
                   en:'Messages stay in the other person\'s chat as "someone who left". Who you were is not kept.' },
   dlStay2:      { kr:'결제 기록 — 법에 따라 5년 보관하며, 이름은 지웁니다.',
                   en:'Payment records — kept for 5 years as required by law, without your name.' },
-  dlType:       { kr:'확인을 위해 닉네임 "{nick}" 을 적어주세요.',
-                  en:'To confirm, type your nickname "{nick}".' },
+  dlType:       { kr:'확인을 위해 아이디 "{nick}" 을 적어주세요.',
+                  en:'To confirm, type your ID "{nick}".' },
   dlGo:         { kr:'계정 삭제 신청', en:'Request deletion' },
   dlAsk:        { kr:'정말 계정 삭제를 신청할까요?\n7일 안에는 취소할 수 있습니다.',
                   en:'Request account deletion?\nYou can cancel within 7 days.' },
@@ -1117,7 +1117,7 @@ AL.STR = {
                en:'Give a plan to testers without payment.' },
   adWarn:    { kr:'⚠ 누구에게 얼마를 왜 줬는지 모두 기록에 남습니다. 아래에서 보실 수 있습니다.',
                en:'⚠ Every grant is logged — who, how long, and why. See below.' },
-  adFindPh:  { kr:'닉네임 앞부분', en:'Start of the nickname' },
+  adFindPh:  { kr:'아이디 앞부분', en:'Start of the ID' },
   adFind:    { kr:'찾기', en:'Find' },
   adSearching:{ kr:'찾는 중…', en:'Searching…' },
   adNone:    { kr:'그런 분이 없습니다.', en:'No one found.' },
@@ -1488,7 +1488,7 @@ AL.paintText = function(root){
 
 /* ── 로그인 ──────────────────────────────────────────────────────── */
 
-/* 닉네임 → 가짜 이메일.
+/* 아이디 → 가짜 이메일.
    ⚠ Aliascall과 다릅니다. Aliascall은 못 쓰는 글자를 조용히 지웁니다.
      그러면 "김철수"와 "김.철.수"가 같은 계정이 됩니다. 여기서는 거부합니다. */
 AL.NICK_OK = /^[a-z0-9가-힣_-]+$/;
@@ -1565,7 +1565,7 @@ AL.requireLogin = async function(){
     return null;
   }
   /* 🔴 2026-11-23 가입 없이 쓰는 누름 계정(익명)은 부름 메신저 화면에 못 들어옵니다.
-     전에는 들어와서 닉네임이 빈 채로 "이제 이 폰은 "" 의 전화를 받습니다" 처럼 엉뚱하게 동작했습니다.
+     전에는 들어와서 아이디가 빈 채로 "이제 이 폰은 "" 의 전화를 받습니다" 처럼 엉뚱하게 동작했습니다.
      → 누름 화면으로 돌려보내고, 거기서 [아이디 만들고 부름 쓰기] · [부름 계정으로 로그인] 을 고르게 합니다.
      누름이 쓰는 통화 · 대화 · 사진첩 · 결제 · 계정 삭제 화면은 그대로 들어옵니다. */
   var u0 = res.data.session.user;
@@ -1576,7 +1576,59 @@ AL.requireLogin = async function(){
       return null;
     }
   }
+  try { AL.askMyName(res.data.session.user); } catch (e) {}   // 🔴 2026-12-23 기다리지 않습니다
   return res.data.session.user;
+};
+
+/* 🔴 2026-12-23 처음 오신 분께 「상대에게 보일 내 이름」 한 칸만 묻습니다.
+   전에는 가입 뒤 「나」 화면까지 가서 별칭을 만들어야 했고, 그 전에는 초대를 받아도
+   「별칭을 먼저 하나 만들어주세요」 로 막혔습니다.
+   ⚠ 별칭이 하나도 없을 때만, 부름 메신저 화면에서만 뜹니다(누름 · 결제 · 관리 화면 제외).
+   ⚠ 건너뛰기는 없습니다. 이어지는 상대에게 보일 이름이라 꼭 있어야 합니다. */
+AL.askMyName = async function(user){
+  if (!user || (!user.email && !user.phone)) return;   // 가입 없이 쓰는 누름 계정은 제외
+  var pg = location.pathname.split('/').pop();
+  if (!/^(alias_(contacts|me|phone|requests|number|invite|calls|room_new|join|link|chat|gcall)|burum_(home_dial|home_split|temp|temp_chat|bcast))\.html$/.test(pg)) return;
+  try { if (sessionStorage.getItem('al_named') === user.id) return; } catch (e) {}
+  var have = [];
+  try { have = await AL.loadAliases(); } catch (e) { return; }
+  if (have.length) { try { sessionStorage.setItem('al_named', user.id); } catch (e) {} return; }
+  if (document.getElementById('alNameAsk')) return;
+  var EN = AL.lang === 'en';
+  var ov = document.createElement('div');
+  ov.id = 'alNameAsk';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(6,10,16,.78);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box';
+  ov.innerHTML =
+    '<div style="width:100%;max-width:400px;background:#1B2430;color:#EAF0F7;border-radius:20px;padding:24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.5);word-break:keep-all;font-family:inherit">' +
+      '<div style="font-size:30px;margin:0 0 6px">👋</div>' +
+      '<div style="font-size:20px;font-weight:800;line-height:1.4;margin:0 0 8px">' + (EN ? 'What name should people see?' : '상대에게 보일 내 이름을 정해 주세요') + '</div>' +
+      '<div style="font-size:14px;line-height:1.7;opacity:.8;margin:0 0 16px">' + (EN
+        ? 'People you connect with on Burum see this name instead of your ID. You can change it later in “Me”, or add different names for different people.'
+        : '부름에서 이어지는 사람에게는 아이디 대신 이 이름이 보입니다. 나중에 「나」 화면에서 바꾸거나, 사람마다 다른 이름을 더 만들 수 있어요.') + '</div>' +
+      '<input id="alNameIn" type="text" maxlength="20" autocomplete="off" placeholder="' + (EN ? 'e.g. Mike · Jenny’s dad' : '예: 김사장 · 철수아빠') + '" ' +
+        'style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;font-size:17px;background:rgba(255,255,255,.07);color:inherit;border:1.5px solid rgba(143,227,176,.45);outline:none">' +
+      '<div id="alNameErr" style="display:none;margin:10px 2px 0;font-size:13.5px;color:#FFB4B4"></div>' +
+      '<button type="button" id="alNameGo" style="width:100%;margin:16px 0 0;padding:15px 0;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;background:#8FE3B0;color:#0E1621;border:0">' + (EN ? 'Start with this name' : '이 이름으로 시작') + '</button>' +
+    '</div>';
+  document.body.appendChild(ov);
+  var inp = document.getElementById('alNameIn'), go = document.getElementById('alNameGo'), er = document.getElementById('alNameErr');
+  setTimeout(function(){ try { inp.focus(); } catch (e) {} }, 200);
+  async function save(){
+    er.style.display = 'none';
+    go.disabled = true;
+    try {
+      await AL.createAlias(inp.value, []);
+      try { sessionStorage.setItem('al_named', user.id); } catch (e) {}
+      AL._faceMap = null;
+      location.reload();   // 화면들이 별칭을 처음부터 다시 읽게 합니다
+    } catch (e) {
+      er.textContent = (e && e.message) || String(e);
+      er.style.display = 'block';
+      go.disabled = false;
+    }
+  }
+  go.addEventListener('click', save);
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') save(); });
 };
 
 AL.signOut = async function(){
@@ -4587,7 +4639,7 @@ AL.requestSheet = async function(startTab){
       '<div class="rq-tabs"><button type="button" data-tab="in" class="' + (tab === 'in' ? 'on' : '') + '">' + L('받은 접속신청', 'Received') + (inN ? '<b>' + inN + '</b>' : '') + '</button>' +
       '<button type="button" data-tab="out" class="' + (tab === 'out' ? 'on' : '') + '">' + L('보낸 접속요청', 'Sent') + (outN ? '<b>' + outN + '</b>' : '') + '</button></div>';
     if (tab === 'in') {
-      if (!inN) h += '<div class="e">' + L('받은 접속신청이 없습니다.<br>내 닉네임을 알려 주면 상대가 신청을 보낼 수 있어요.', 'No requests for you.<br>Share your nickname so people can send you one.') + '</div>';
+      if (!inN) h += '<div class="e">' + L('받은 접속신청이 없습니다.<br>내 아이디를 알려 주면 상대가 신청을 보낼 수 있어요.', 'No requests for you.<br>Share your ID so people can send you one.') + '</div>';
       else h += d.inb.map(function(x){
         return '<div class="c new"><div class="t">' + AL.esc(x.from_name || L('(이름 없음)', '(no name)')) +
           (x.source === 'aliascall' ? '<span class="st">Aliascall</span>' : '') + '</div>' +
@@ -4738,7 +4790,7 @@ AL.topBar = async function(){
       bar.appendChild(mb);
     } else if (wantAcct) {
       var sess = null; try { sess = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
-      /* 지금 들어와 있는 닉네임 — 아이디를 여러 개 쓰는 분이 헷갈리지 않게 */
+      /* 지금 들어와 있는 아이디 — 아이디를 여러 개 쓰는 분이 헷갈리지 않게 */
       if (sess && sess.user && sess.user.email) {
         try {
           var nk = decodeURIComponent(String(sess.user.email).split('@')[0]);
@@ -5011,8 +5063,8 @@ AL.savePushToken = async function(token, platform){
         try {
           var me = await AL.sb.from('personas')
             .select('display_name').eq('is_default', true).maybeSingle();
-          /* 기본 별칭이 있으면 그걸 쓰고, 없으면 닉네임을 씁니다.
-             ⚠ 이 앱은 닉네임을 이메일 모양으로 바꿔 저장합니다.
+          /* 기본 별칭이 있으면 그걸 쓰고, 없으면 아이디를 씁니다.
+             ⚠ 이 앱은 아이디를 이메일 모양으로 바꿔 저장합니다.
                앞부분만 떼어내면 손님이 아는 이름이 됩니다. */
           var mail = (sess.data.session.user.email || '');
           who = (me.data && me.data.display_name) || mail.split('@')[0] || '';
@@ -5209,7 +5261,7 @@ AL.registerPush = async function(){
     PN.addListener('pushNotificationActionPerformed', function(a){
       try {
         var d = (a && a.notification && a.notification.data) || {};
-        /* 🔴 2026-10-07 — 닉네임 연결 요청 알림 → 받은 요청 화면 */
+        /* 🔴 2026-10-07 — 아이디 연결 요청 알림 → 받은 요청 화면 */
         if (d.kind === 'request') { location.href = 'alias_requests.html'; return; }
         /* 🔴 2026-11-14 안심 긴급 알림 → 그 긴급 화면 */
         if (String(d.kind || '').indexOf('sos_') === 0 && d.event_id) { location.href = 'sos.html?e=' + encodeURIComponent(d.event_id); return; }
@@ -5278,11 +5330,11 @@ AL.safeShareTip = function(anchor){
       ? '<b>🔒 Share without revealing your number</b><br>' +
         '· <b>Text messages</b> show your phone number, and <b>KakaoTalk</b> shows your profile to people who aren\'t friends yet.<br>' +
         '· Safer: paste the link into a <b>marketplace chat</b> (e.g. Danggeun) or a listing, <b>show the QR</b> in person, or <b>print it</b>.<br>' +
-        '· If they already use Burum: <a href="alias_requests.html" style="color:inherit;font-weight:800">📨 send a request by nickname ›</a>'
+        '· If they already use Burum: <a href="alias_requests.html" style="color:inherit;font-weight:800">📨 send a request by ID ›</a>'
       : '<b>🔒 번호가 드러나지 않게 전하는 방법</b><br>' +
         '· <b>문자</b>로 보내면 내 전화번호가 찍히고, <b>카톡</b>은 친구가 아닌 분에게 내 프로필이 보입니다.<br>' +
         '· 더 안전한 길: <b>당근 · 번개장터 같은 거래 채팅</b>이나 게시글에 링크 붙이기, 마주 보고 <b>QR 보여주기</b>, <b>인쇄해서 건네기</b><br>' +
-        '· 상대도 부름을 쓴다면: <a href="alias_requests.html" style="color:inherit;font-weight:800">📨 닉네임으로 연결 요청 보내기 ›</a>';
+        '· 상대도 부름을 쓴다면: <a href="alias_requests.html" style="color:inherit;font-weight:800">📨 아이디로 연결 요청 보내기 ›</a>';
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
   } catch (e) {}
 };

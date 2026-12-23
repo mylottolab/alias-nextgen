@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alias_theme.css?v=20261021d">
 <script src="alias_config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="alias_common.js?v=20261221b"></script>
+<script src="alias_common.js?v=20261223a"></script>
 <script src="burum_home_mode.js?v=20261221c"></script>
 <script src="burum_partner_ref.js?v=20261029"></script>
 <!-- 🔴 2026-09-13 — 사진 압축(AL.compressImage)이 여기 있습니다 -->
@@ -1033,9 +1033,9 @@ async function paintStorageRow(){
 
         step(3, has, false) + '<b style="font-size:16px">' + L('이제 원하는 분과 이어지세요 — 아래 중 하나만', 'Now connect with someone — pick one') + '</b>' +
           '<a href="alias_invite.html" style="' + big + '"><span style="font-size:22px">📤</span><span><b>' + L('내 초대 링크 보내기', 'Send my invite link') + '</b><br><small style="opacity:.75">' + L('카톡 · 문자로 보내면, 상대가 누르고 가입하는 순간 바로 이어집니다', 'They tap it, sign up, and you\'re connected') + '</small></span></a>' +
-          '<a href="alias_requests.html" style="' + big + '"><span style="font-size:22px">📨</span><span><b>' + L('닉네임으로 연결 요청', 'Request by nickname') + '</b><br><small style="opacity:.75">' + L('상대 닉네임을 알면 바로 요청 · 수락하면 이어집니다', 'Connected when they accept') + '</small></span></a>' +
+          '<a href="alias_requests.html" style="' + big + '"><span style="font-size:22px">📨</span><span><b>' + L('아이디로 연결 요청', 'Request by ID') + '</b><br><small style="opacity:.75">' + L('상대 아이디를 알면 바로 요청 · 수락하면 이어집니다', 'Connected when they accept') + '</small></span></a>' +
           '<a href="alias_join.html" style="' + big + '"><span style="font-size:22px">📥</span><span><b>' + L('받은 초대 코드 넣기 · QR', 'Enter an invite code · QR') + '</b><br><small style="opacity:.75">' + L('코드 · QR 찍기 · 사진으로 받은 QR 모두 여기서', 'Code, QR scan or a QR photo') + '</small></span></a>' +
-          (nick ? '<div style="font-size:13.5px;margin-top:9px">' + L('내 닉네임', 'My nickname') + ': <b>' + AL.esc(nick) + '</b> — ' + L('이걸 알려 주면 상대가 나에게 요청할 수 있어요. 요청은 연락처 맨 위에 뜹니다.', 'share it so people can request you; requests appear at the top of Contacts.') + '</div>' : '') +
+          (nick ? '<div style="font-size:13.5px;margin-top:9px">' + L('내 아이디', 'My ID') + ': <b>' + AL.esc(nick) + '</b> — ' + L('이걸 알려 주면 상대가 나에게 요청할 수 있어요. 요청은 연락처 맨 위에 뜹니다.', 'share it so people can request you; requests appear at the top of Contacts.') + '</div>' : '') +
         '</div></div>' +
       '</div>';
       host.style.display = 'block';
