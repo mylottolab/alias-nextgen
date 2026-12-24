@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🎁 누름 · 안심 긴급 · AI 시간 선물</title>
+<title>🎁 부름 · 누름 · 안심 긴급 · AI 시간 선물</title>
 <meta name="theme-color" content="#E8590C">
 <meta property="og:title" content="🎁 부름 선물이 도착했어요">
 <meta property="og:description" content="누름(바로너) 라인 · 안심 긴급 · AI 시간 — 링크를 열고 로그인한 뒤 「내 계정에 붙이기」를 누르면 끝.">
@@ -55,7 +55,7 @@ input.t,textarea.t{background:rgba(127,127,127,.08)!important;color:inherit!impo
 </head>
 <body>
 <div class="w">
-  <div style="display:flex;align-items:center;gap:10px"><a class="bt g" href="index.html" style="min-height:40px;padding:0 12px;width:auto;flex:none">‹</a><h1 style="font-size:21px;margin:0">🎁 누름 · 안심 긴급 · AI 시간 선물</h1></div>
+  <div style="display:flex;align-items:center;gap:10px"><a class="bt g" href="index.html" style="min-height:40px;padding:0 12px;width:auto;flex:none">‹</a><h1 style="font-size:21px;margin:0">🎁 부름 · 누름 · 안심 긴급 · AI 시간 선물</h1></div>
   <div id="view"><section class="cd"><p class="cv">불러오는 중…</p></section></div>
 </div>
 <div id="tst"></div>
@@ -68,6 +68,9 @@ input.t,textarea.t{background:rgba(127,127,127,.08)!important;color:inherit!impo
   var IN_APP = !!window.AliasNative;
   /* 값은 서버(SQL 45 · 누름 · 안심 긴급 설정 표)가 정합니다 — 여기는 보이는 글만. 줄: [이름, 값, 설명, 최대 장수, 라인 상품?] */
   var P = {
+    burum_pass_3m:  ['부름 대화 · 전화 이용권 3개월', 0, '보내기 · 전화 · 영상 걸기 · 새 사람과 연결 · 단체방 · 사진 · 영상 3GB', 1, false],
+    burum_pass_6m:  ['부름 대화 · 전화 이용권 6개월', 0, '위와 같고 6개월', 1, false],
+    burum_pass_12m: ['부름 대화 · 전화 이용권 12개월', 0, '위와 같고 12개월', 1, false],
     nureum_1m:      ['누름 라인 1개월권', 1700, '아이콘 하나로 정해 둔 한 사람에게 바로 전화 · 한 달 음성 200분 · 영상 70분 · 보관 1GB', 12, true],
     nureum_12m:     ['누름 라인 12개월권', 16500, '1개월권과 같은 양 · 12개월(2달 덤)', 2, true],
     nureum_voice:   ['누름 음성 +300분', 1100, '이번 달 음성이 모자랄 때', 10, true],
@@ -78,7 +81,10 @@ input.t,textarea.t{background:rgba(127,127,127,.08)!important;color:inherit!impo
     interp_30:      ['AI 시간 30분', 6600, 'AI 통역 · 전화비서 위브에 함께 쓰는 시간 (기한 없음)', 10, false],
     interp_60:      ['AI 시간 60분', 12100, '위와 같고 60분', 10, false]
   };
-  function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+  function won(n){ return n ? Number(n).toLocaleString('ko-KR') + '원' : '…'; }
+  /* 부름 이용권 값은 요금표에서 (부름 이용권 화면과 같은 표) */
+  var priced = AL.sb.from('alias_pricing_plans').select('duration_months, price_krw').eq('tier', 'standard').eq('is_active', true)
+    .then(function(r){ (r.data || []).forEach(function(p){ var k = 'burum_pass_' + p.duration_months + 'm'; if (P[k]) P[k][1] = p.price_krw; }); }, function(){});
   function fmt(c){ c = String(c || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); return c.replace(/(.{4})(?=.)/g, '$1-'); }
   function link(c){ return SITE + 'burum_gift.html?c=' + String(c || '').replace(/[^0-9A-Za-z]/g, ''); }
   async function session(){ try { return (await AL.sb.auth.getSession()).data.session; } catch (e) { return null; } }
@@ -104,8 +110,10 @@ input.t,textarea.t{background:rgba(127,127,127,.08)!important;color:inherit!impo
   /* ── 사기 ── */
   async function buyView(){
     loadIni().catch(function(){});
+    await priced;
+    Object.keys(P).forEach(function(k){ if (!P[k][1]) delete P[k]; });   // 값을 못 읽은 상품은 감춤
     var s = await session();
-    var S = { way: s ? 'me' : 'link', sku: P[q.get('sku')] ? q.get('sku') : 'nureum_12m', qty: 1, to: '', from: '', msg: '', email: '', easy: false, memo: '', who: '' };
+    var S = { way: s ? 'me' : 'link', sku: P[q.get('sku')] ? q.get('sku') : (P.burum_pass_12m ? 'burum_pass_12m' : 'nureum_12m'), qty: 1, to: '', from: '', msg: '', email: '', easy: false, memo: '', who: '' };
     if (q.get('way') === 'gift') S.way = 'link';
     function keep(){ ['to', 'from', 'msg', 'email', 'memo', 'who'].forEach(function(k){ var e = $('w_' + k); if (e) S[k] = e.value; }); var ez = $('w_easy'); if (ez) S.easy = ez.checked; }
     function draw(){
@@ -204,7 +212,7 @@ input.t,textarea.t{background:rgba(127,127,127,.08)!important;color:inherit!impo
         var r = await rpc('burum_gift_redeem', { p_code: code, p_line: ln ? ln.value : null });
         if (!r || !r.ok) { toast(ERR[r && r.error] || '받지 못했어요.'); b.disabled = false; return; }
         V.innerHTML = head + '<section class="cd" style="text-align:center;align-items:center"><div style="font-size:52px">🎉</div><h2>받았어요!</h2><p class="cv">' +
-          (r.kind === 'interp' ? 'AI 시간이 들어왔어요. 통역 · 위브에 쓰세요.' : r.kind === 'sos' ? '안심 긴급이 켜졌어요' : '누름 라인에 붙었어요') + (r.until ? ' · ' + new Date(r.until).toLocaleDateString('ko-KR') + '까지' : '') + '.' +
+          (r.kind === 'plan' ? '부름 대화 · 전화 이용권 ' + (r.months || '') + '개월이 늘었어요' : r.kind === 'interp' ? 'AI 시간이 들어왔어요. 통역 · 위브에 쓰세요.' : r.kind === 'sos' ? '안심 긴급이 켜졌어요' : '누름 라인에 붙었어요') + (r.until ? ' · ' + new Date(r.until).toLocaleDateString('ko-KR') + '까지' : '') + '.' +
           '</p><a class="bt" href="' + (r.kind === 'sos' ? 'sos.html' : r.kind === 'line' ? 'nureum.html' : 'index.html') + '" style="align-self:stretch">바로 가기</a></section>';
       } catch (e) { toast(String(e.message || e)); b.disabled = false; }
     };
