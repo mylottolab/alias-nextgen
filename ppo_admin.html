@@ -59,6 +59,11 @@ summary{ font-weight:800; cursor:pointer; }
 <h2>🎁 선물 대신 붙이기 — 와파</h2>
 <div class="tbl" style="max-height:300px"><table><thead><tr><th>맡긴 날</th><th>상품 · 보낸 분</th><th>메모</th><th>선물 번호 · 붙이기</th></tr></thead><tbody id="wreq"><tr><td colspan="4" class="small">불러오는 중…</td></tr></tbody></table></div>
 <div class="bar"><input id="wCode" placeholder="와파 선물 번호 12자"><input id="wLogin" placeholder="받는 분 와파(부름) 아이디"><button type="button" id="wGo">붙이기</button></div>
+<!-- 🎁🛠 2026-12-24 누름(바로너) · 안심 긴급 · AI 시간 웹 선물 「위브에 맡기기」 (alias-nextgen/sql/45_burum_web_gift.sql) -->
+<h2>🎁 선물 대신 붙이기 — 누름 · 바로너 · 안심 긴급 · AI 시간</h2>
+<p class="small">누름 상품은 받는 분 라인(만든 분 · 짝)이 하나일 때 그 라인에 붙습니다. 여러 개면 받는 분이 직접 링크에서 골라야 합니다.</p>
+<div class="tbl" style="max-height:300px"><table><thead><tr><th>맡긴 날</th><th>상품 · 보낸 분</th><th>메모</th><th>선물 번호 · 붙이기</th></tr></thead><tbody id="breq"><tr><td colspan="4" class="small">불러오는 중…</td></tr></tbody></table></div>
+<div class="bar"><input id="bCode" placeholder="선물 번호 12자"><input id="bLogin" placeholder="받는 분 부름(바로너) 아이디"><button type="button" id="bGo">붙이기</button></div>
 <h2>📶 지금 쓰고 있는 요금제</h2>
 <div class="plans" id="plans"></div>
 <div class="cards" id="cards2"></div>
@@ -134,8 +139,27 @@ async function winstall(code, login){
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-wg]'); if (!b) return; const c = b.dataset.wg; winstall(c, (document.querySelector('[data-wl="' + c + '"]') || {}).value); });
 el('wGo').onclick = () => winstall(el('wCode').value.trim(), el('wLogin').value.trim());
+async function breq(){
+  const r = await AL.sb.rpc('admin_burum_gift_requests');
+  if (r.error) { el('breq').innerHTML = '<tr><td colspan="4" class="small">' + (/admin_burum_gift|function|PGRST202/.test(r.error.message + r.error.code) ? '부름 서버에서 45_burum_web_gift.sql 을 Run 하면 보입니다.' : esc(r.error.message)) + '</td></tr>'; return; }
+  const L = r.data || [];
+  el('breq').innerHTML = L.length ? L.map((g) => '<tr><td>' + esc(String(g.created_at || '').slice(0, 10)) + '</td><td><b>' + esc(g.name || g.sku) + (g.qty > 1 ? ' × ' + g.qty : '') + '</b><br>' + esc(g.sender || '') + '<br><span class="small">' + esc(g.email || '') + '</span></td>' +
+    '<td>' + esc(g.memo || '') + '</td><td>' + (g.code ? '<span class="small">' + esc(g.code) + '</span><br>' : '') +
+    (g.status !== 'completed' ? '<span class="small">결제 ' + esc(g.status) + '</span>' : g.g_status === 'redeemed' ? '✅ 붙음' + (g.done_at ? ' (위브)' : ' (받는 분)') : !g.code ? '✅ 바로 붙음'
+      : '<input data-bl="' + esc(g.code) + '" placeholder="받는 분 아이디" style="width:130px"> <button type="button" data-bg="' + esc(g.code) + '">붙이기</button>') + '</td></tr>').join('')
+    : '<tr><td colspan="4" class="small">맡긴 선물이 없습니다.</td></tr>';
+}
+async function binstall(code, login){
+  if (!code || !login) return err('선물 번호와 받는 분 아이디를 넣어 주세요.');
+  const r = await AL.sb.rpc('admin_burum_gift_install', { p_code: code, p_login: login });
+  if (r.error) return err(r.error.message);
+  if (!r.data || !r.data.ok) return err('붙이지 못했습니다: ' + ({ no_user: '그 아이디가 없습니다', no_gift: '없는 선물 번호', used: '이미 받은 선물', canceled: '취소된 선물', no_line: '받는 분 누름 라인이 없습니다', pick_line: '받는 분 라인이 여러 개 — 받는 분이 링크에서 골라야 합니다' }[r.data && r.data.error] || (r.data && r.data.error) || ''));
+  err(''); okm('붙였습니다: ' + login); breq();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-bg]'); if (!b) return; const c = b.dataset.bg; binstall(c, (document.querySelector('[data-bl="' + c + '"]') || {}).value); });
+el('bGo').onclick = () => binstall(el('bCode').value.trim(), el('bLogin').value.trim());
 async function load(){
-  err(''); greq(); wreq();
+  err(''); greq(); wreq(); breq();
   const r = await AL.sb.rpc('admin_ppo_report', { p_from: el('from').value || null, p_to: el('to').value || null });
   if (r.error) return err(/not_admin/.test(r.error.message) ? '관리자 권한이 없는 계정입니다.' : /admin_ppo_report|function|PGRST202/.test(r.error.message + r.error.code) ? '서버에 폰플러스원 관리 함수가 아직 없습니다. ppo_13_admin.sql 을 부름 서버에서 Run 해 주세요.' : r.error.message);
   D = r.data; el('from').value = D.from; el('to').value = D.to;

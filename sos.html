@@ -650,5 +650,16 @@ else boot().catch(function(e){ err(e.message || String(e)); });
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && SOS.pending()) SOS.flush().then(function(f){ if (f && f.ok) location.replace('sos.html?e=' + f.event + '&mine=1'); }); });
 })();
 </script>
+<script>
+/* 🎁 2026-12-24 웹(브라우저)에서 열었을 때만: 선물하기 · 웹에서 사기 (앱 안에서는 보이지 않음 — 스토어 규칙) */
+(function(){
+  if (window.AliasNative) return;
+  var a = document.createElement('a');
+  a.href = 'https://burum.kr/burum_gift.html?site=burum&sku=sos_12m';
+  a.textContent = '🎁 가족에게 선물하기 · 웹에서 카드로 사기 ›';
+  a.style.cssText = 'display:block;margin:18px auto 28px;max-width:520px;padding:14px 16px;border-radius:14px;border:2px solid #7C3AED;color:#7C3AED;font-weight:800;text-align:center;text-decoration:none;background:transparent';
+  document.body.appendChild(a);
+})();
+</script>
 </body>
 </html>

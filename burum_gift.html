@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎁 누름 · 안심 긴급 · AI 시간 선물</title>
+<meta name="theme-color" content="#E8590C">
+<meta property="og:title" content="🎁 부름 선물이 도착했어요">
+<meta property="og:description" content="누름(바로너) 라인 · 안심 긴급 · AI 시간 — 링크를 열고 로그인한 뒤 「내 계정에 붙이기」를 누르면 끝.">
+<link rel="stylesheet" href="alias_common.css?v=20260928b">
+<link rel="stylesheet" href="alias_theme.css?v=20261021d">
+<!-- 🎁 2026-12-24 누름(바로너) · 안심 긴급 · AI 시간 — 웹에서 사기 · 선물 (함수 burum-web-pay · SQL 45)
+     (주소 그대로)  사기, 받는 곳: 내 계정 · @아이디 · 선물 번호 · 🛠 위브에 맡기기 · ?site=baronu 면 바로너에서 온 주문
+     ?made=주문번호  결제 뒤 결과 · 번호 보내기     ?c=번호  선물 받기     ?got  번호 넣기
+     ⚠ 앱 안에서는 사지 않고 받지도 않습니다(스토어 규칙) — 앱 안에서 열면 인터넷에서 열어 달라고 안내합니다. -->
+<style>
+.w{max-width:560px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+.cd{background:var(--card,#fff);border:1px solid var(--line,#dde4e3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cd h2{font-size:18px;margin:0}
+.cv{font-size:14.5px;color:var(--sub,#5b6765);margin:0;line-height:1.65}.cv b{color:var(--ink,#13201f)}
+#view{display:flex;flex-direction:column;gap:12px}
+.bt{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:0;padding:0 16px;font-weight:800;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer;background:var(--brand,#E8590C);color:#fff}
+.bt.g{background:transparent;color:var(--ink,#13201f);border:1.5px solid var(--line,#dde4e3)}
+.bt.gift{background:#7C3AED;color:#fff}
+.bt:disabled{opacity:.55}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 30%;min-height:44px;border-radius:12px;border:1.5px solid var(--line,#dde4e3);background:transparent;color:var(--ink,#13201f);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.seg button.on{border:2.5px solid var(--brand,#E8590C);background:var(--soft,#eef6f5)}
+.pr{display:flex;flex-direction:column;gap:8px}
+.pr button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:54px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line,#dde4e3);background:transparent;color:var(--ink,#13201f);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.pr button small{display:block;font-weight:500;color:var(--sub,#5b6765);font-size:12.5px}
+.pr button.on{border:2.5px solid var(--brand,#E8590C)}
+input.t,textarea.t{width:100%;box-sizing:border-box;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line,#dde4e3);background:var(--card,#fff);color:var(--ink,#13201f)}
+label.easy{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:2px solid #7C3AED;cursor:pointer}
+label.easy input{flex:none;margin-top:4px;transform:scale(1.3)}
+.gc{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#E8590C,#7C3AED);color:#fff}
+.gc .big{font-size:44px;line-height:1}.gc h2{margin:0;font-size:21px;color:#fff}.gc .msg{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;white-space:pre-wrap}
+.code{font:800 23px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;padding:12px;border-radius:14px;border:2px dashed var(--line,#dde4e3);user-select:all}
+.qty{display:flex;justify-content:space-between;align-items:center}.qty span{display:flex;align-items:center;gap:8px}.qty button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line,#dde4e3);background:transparent;color:var(--ink,#13201f);font-size:20px;cursor:pointer}
+/* 부름은 주간 · 야간 테마가 따로라, 이 화면은 바탕 글자색을 그대로 따릅니다 */
+.cd{background:rgba(127,127,127,.09)!important;border-color:rgba(127,127,127,.28)!important;color:inherit}
+.cd h2,.cd b,.pr button,.seg button,.qty button,.bt.g{color:inherit!important}
+.cv{color:inherit!important;opacity:.82}.cv b{color:inherit!important}
+.pr button,.seg button,.qty button,.bt.g,label.easy{border-color:rgba(127,127,127,.35)!important}
+.pr button.on,.seg button.on{border-color:#E8590C!important;background:rgba(232,89,12,.12)!important}
+.pr button small{color:inherit!important;opacity:.75}
+.pr button b{white-space:nowrap;flex:none}
+input.t,textarea.t{background:rgba(127,127,127,.08)!important;color:inherit!important;border-color:rgba(127,127,127,.35)!important}
+.code{border-color:rgba(127,127,127,.4)!important}
+#tst{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);transform:translateX(-50%);background:rgba(20,22,28,.92);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;max-width:86vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+</style>
+<script src="alias_config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="alias_common.js?v=20261224a"></script>
+<script src="weave_share.js?v=20261205"></script>
+</head>
+<body>
+<div class="w">
+  <div style="display:flex;align-items:center;gap:10px"><a class="bt g" href="index.html" style="min-height:40px;padding:0 12px;width:auto;flex:none">‹</a><h1 style="font-size:21px;margin:0">🎁 누름 · 안심 긴급 · AI 시간 선물</h1></div>
+  <div id="view"><section class="cd"><p class="cv">불러오는 중…</p></section></div>
+</div>
+<div id="tst"></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, V = $('view'), q = new URLSearchParams(location.search);
+  var FN = AL.SUPABASE_URL + '/functions/v1/burum-web-pay', SITE = 'https://burum.kr/', SRC = q.get('site') === 'baronu' || /baronu/.test(document.referrer) ? 'baronu' : 'burum';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(m){ var t = $('tst'); t.textContent = m; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = '0'; }, 2800); }
+  var IN_APP = !!window.AliasNative;
+  /* 값은 서버(SQL 45 · 누름 · 안심 긴급 설정 표)가 정합니다 — 여기는 보이는 글만. 줄: [이름, 값, 설명, 최대 장수, 라인 상품?] */
+  var P = {
+    nureum_1m:      ['누름 라인 1개월권', 1700, '아이콘 하나로 정해 둔 한 사람에게 바로 전화 · 한 달 음성 200분 · 영상 70분 · 보관 1GB', 12, true],
+    nureum_12m:     ['누름 라인 12개월권', 16500, '1개월권과 같은 양 · 12개월(2달 덤)', 2, true],
+    nureum_voice:   ['누름 음성 +300분', 1100, '이번 달 음성이 모자랄 때', 10, true],
+    nureum_video:   ['누름 영상 +100분', 1100, '이번 달 영상이 모자랄 때', 10, true],
+    nureum_storage: ['누름 보관 +1GB', 1100, '이번 달 보관이 모자랄 때', 10, true],
+    sos_1m:         ['안심 긴급 1개월', 1100, '버튼 하나로 보호자 휴대폰을 울리고 위치 알리기 (구조 서비스가 아니에요)', 12, false],
+    sos_12m:        ['안심 긴급 12개월', 9900, '위와 같고 12개월', 2, false],
+    interp_30:      ['AI 시간 30분', 6600, 'AI 통역 · 전화비서 위브에 함께 쓰는 시간 (기한 없음)', 10, false],
+    interp_60:      ['AI 시간 60분', 12100, '위와 같고 60분', 10, false]
+  };
+  function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+  function fmt(c){ c = String(c || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); return c.replace(/(.{4})(?=.)/g, '$1-'); }
+  function link(c){ return SITE + 'burum_gift.html?c=' + String(c || '').replace(/[^0-9A-Za-z]/g, ''); }
+  async function session(){ try { return (await AL.sb.auth.getSession()).data.session; } catch (e) { return null; } }
+  function loginGo(){ location.href = 'alias_auth.html?next=' + encodeURIComponent('burum_gift.html' + location.search); }
+  async function rpc(n, a){ var r = await AL.sb.rpc(n, a || {}); if (r.error) throw r.error; return r.data; }
+  var ERR = { no_gift: '선물 번호를 찾지 못했어요. 번호를 다시 확인해 주세요.', used: '이미 받은 선물이에요.', canceled: '취소된 선물이에요.', login: '먼저 로그인해 주세요.',
+    no_line: '아직 누름 라인이 없어요. 먼저 누름 라인을 만들고 짝을 맺은 뒤 받아 주세요.', pick_line: '붙일 라인을 골라 주세요.', not_my_line: '내 라인이 아니에요.' };
+  if (IN_APP) {
+    V.innerHTML = '<section class="cd"><h2>🎁 선물 · 웹 구매는 인터넷에서</h2><p class="cv">앱 안에서는 웹 결제와 선물 받기를 할 수 없어요. 휴대폰 인터넷(크롬 · 사파리)에서 <b>burum.kr/burum_gift.html</b> 을 열고 앱과 같은 아이디로 로그인해 주세요.</p><button class="bt g" id="cp">주소 복사</button></section>';
+    $('cp').onclick = function(){ copy(SITE + 'burum_gift.html' + location.search); };
+    return;
+  }
+  async function copy(t){ try { await navigator.clipboard.writeText(t); toast('복사했어요.'); } catch (e) { prompt('길게 눌러 복사해 주세요', t); } }
+  function share(code, sku, sender){
+    var text = '🎁 ' + (sender ? sender + '님이 ' : '') + '「' + P[sku][0] + '」을 선물했어요.\n링크를 열고 부름(바로너) 아이디로 로그인한 뒤 「내 계정에 붙이기」를 누르세요.\n선물 번호: ' + fmt(code);
+    if (window.WShare) WShare.open({ title: '선물 보내기', text: text, url: link(code) }); else copy(text + '\n' + link(code));
+  }
+  function loadIni(){
+    if (window.INIPayPro) return Promise.resolve();
+    return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = 'https://paypro.inicis.com/std/payment/js/INIPayPro_v2.js'; s.charset = 'UTF-8'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  }
+
+  /* ── 사기 ── */
+  async function buyView(){
+    loadIni().catch(function(){});
+    var s = await session();
+    var S = { way: s ? 'me' : 'link', sku: P[q.get('sku')] ? q.get('sku') : 'nureum_12m', qty: 1, to: '', from: '', msg: '', email: '', easy: false, memo: '', who: '' };
+    if (q.get('way') === 'gift') S.way = 'link';
+    function keep(){ ['to', 'from', 'msg', 'email', 'memo', 'who'].forEach(function(k){ var e = $('w_' + k); if (e) S[k] = e.value; }); var ez = $('w_easy'); if (ez) S.easy = ez.checked; }
+    function draw(){
+      var ways = (s ? [['me', '내 계정에']] : []).concat([['id', '@아이디로 선물'], ['link', '선물 번호 · 링크']]);
+      var max = P[S.sku][3]; if (S.qty > max) S.qty = max;
+      V.innerHTML = '<section class="cd"><h2>1 · 누구에게</h2><div class="seg">' + ways.map(function(w){ return '<button data-w="' + w[0] + '" class="' + (S.way === w[0] ? 'on' : '') + '">' + w[1] + '</button>'; }).join('') + '</div>' +
+        (S.way === 'me' ? '<p class="cv">결제하면 바로 내 계정에 붙어요.' + (P[S.sku][4] ? ' 누름 상품은 내 라인이 하나일 때 그 라인에 붙어요(여러 개면 「선물 번호」로 사서 골라 받으세요).' : '') + '</p>'
+         : S.way === 'id' ? '<input class="t" id="w_to" placeholder="@받는 분 부름(바로너) 아이디" value="' + esc(S.to) + '" autocapitalize="off"><p class="cv">결제하면 바로 그분 계정에 붙어요.' + (P[S.sku][4] ? ' 누름 상품은 그분 라인이 하나일 때만 바로 붙어요.' : '') + '</p>'
+         : '<p class="cv">결제하면 선물 번호와 링크가 나와요. 카카오톡 · 문자로 보내면 받는 분이 burum.kr 에서 로그인해 붙여요.</p>' +
+           '<label class="easy"><input type="checkbox" id="w_easy"' + (S.easy ? ' checked' : '') + '><span><b>🛠 받는 분이 휴대폰을 잘 못 다루세요</b><br><span class="cv">체크하면 결제 뒤 위브 고객센터가 받는 분 계정에 <b>대신 붙여 드려요</b>.</span></span></label>' +
+           (S.easy ? '<textarea class="t" id="w_memo" rows="3" maxlength="200" placeholder="받는 분이 누구신지 · 부름(바로너) 아이디(아시면)">' + esc(S.memo) + '</textarea>' +
+                     '<input class="t" id="w_who" maxlength="60" placeholder="확인이 필요할 때 연락받을 내 이메일 · 카카오톡 아이디 (선택)" value="' + esc(S.who) + '"><p class="cv" style="font-size:13px">받는 분의 전화번호 · 주민번호는 적지 마세요.</p>' : '')) + '</section>' +
+        '<section class="cd"><h2>2 · 무엇을</h2><div class="pr">' + Object.keys(P).map(function(k){
+          return '<button data-s="' + k + '" class="' + (k === S.sku ? 'on' : '') + '"><span>' + esc(P[k][0]) + '<small>' + esc(P[k][2]) + '</small></span><b>' + won(P[k][1]) + '</b></button>'; }).join('') + '</div>' +
+        (max > 1 ? '<div class="qty"><b>몇 장?</b><span><button id="w_m">−</button><b>' + S.qty + '</b><button id="w_p">+</button></span></div>' : '') + '</section>' +
+        (S.way !== 'me' ? '<section class="cd"><h2>3 · 카드</h2><input class="t" id="w_from" maxlength="30" placeholder="받는 분에게 보이는 내 이름" value="' + esc(S.from) + '"><input class="t" id="w_msg" maxlength="200" placeholder="전할 말 (선택)" value="' + esc(S.msg) + '"></section>' : '') +
+        (!s ? '<section class="cd"><h2>' + (S.way !== 'me' ? '4' : '3') + ' · 비회원 주문</h2><input class="t" id="w_email" type="email" placeholder="이메일 (주문 확인 · 취소용)" value="' + esc(S.email) + '">' +
+              '<p class="cv" style="font-size:13px">부름 · 바로너 아이디가 있으면 <a href="#" id="w_li">로그인</a>하면 「내 계정에」도 고를 수 있어요. 비회원은 한 번에 10만 원까지.</p></section>' : '') +
+        '<button class="bt" id="w_go">💳 ' + esc(P[S.sku][0]) + (S.qty > 1 ? ' × ' + S.qty : '') + ' · ' + won(P[S.sku][1] * S.qty) + ' 카드 결제</button>' +
+        '<p class="cv" style="font-size:13px">자동 결제는 없어요. 누름 라인 이용권은 라인을 만든 분 · 짝 누구에게 붙여도 그 라인 전체가 써요. 받기 전 취소는 고객센터(weapps.kr@gmail.com)로.</p>' +
+        '<a class="bt g" href="burum_gift.html?got=1">🎟 받은 선물 번호 넣기</a>';
+      V.querySelectorAll('[data-w]').forEach(function(b){ b.onclick = function(){ keep(); S.way = b.dataset.w; draw(); }; });
+      V.querySelectorAll('[data-s]').forEach(function(b){ b.onclick = function(){ keep(); S.sku = b.dataset.s; S.qty = 1; draw(); }; });
+      var ez = $('w_easy'); if (ez) ez.onchange = function(){ keep(); draw(); };
+      if ($('w_m')) { $('w_m').onclick = function(){ keep(); S.qty = Math.max(1, S.qty - 1); draw(); }; $('w_p').onclick = function(){ keep(); S.qty = Math.min(max, S.qty + 1); draw(); }; }
+      if ($('w_li')) $('w_li').onclick = function(e){ e.preventDefault(); loginGo(); };
+      $('w_go').onclick = async function(){
+        keep();
+        if (S.way === 'id' && !S.to.trim()) return toast('받는 분 아이디를 넣어 주세요.');
+        if (S.way === 'link' && S.easy && !S.memo.trim()) return toast('받는 분이 누구신지 한 줄 적어 주세요.');
+        if (!s && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email.trim())) return toast('이메일을 확인해 주세요.');
+        var b = this; b.disabled = true;
+        try {
+          var to = S.way === 'me' ? s.user.id : S.way === 'id' ? S.to.trim() : '';
+          var memo = S.way === 'link' && S.easy ? S.memo.trim() + (S.who.trim() ? ' [연락: ' + S.who.trim() + ']' : '') : '';
+          var h = { 'Content-Type': 'application/json', apikey: AL.SUPABASE_ANON }; if (s) h.Authorization = 'Bearer ' + s.access_token;
+          var res = await fetch(FN, { method: 'POST', headers: h, body: JSON.stringify({ action: 'prepare', sku: S.sku, qty: S.qty, to: to, message: S.msg.trim(), sender: S.from.trim(), email: S.email.trim(), memo: memo, site: SRC }) });
+          var d = await res.json().catch(function(){ return {}; });
+          if (!d.ok) { toast(d.error || '결제를 준비하지 못했어요.'); b.disabled = false; return; }
+          try { localStorage.setItem('burum_web_order', JSON.stringify({ oid: d.oid, key: d.key, at: Date.now() })); } catch (e) {}
+          await loadIni();
+          var device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'MOBILE' : 'WEB';
+          window.INIPayPro.requestPayment({ P_MID: d.mid, P_OID: d.oid, P_PAY_TYPE: 'CARD', P_DEVICE_TYPE: device, P_IDCCODE: 'Y', P_AMT: d.amt, P_GOODS: d.goodname,
+            P_UNAME: d.buyername, P_MOBILE: '', P_EMAIL: d.buyeremail || '', P_NEXT_URL: d.nextUrl, P_NOTI_URL: d.notiUrl, P_CLOSE_URL: d.closeUrl,
+            P_CHARSET: 'UTF-8', P_TIMESTAMP: d.timestamp, P_CHKFAKE: d.chkfake });
+        } catch (e) { toast('결제 창을 열지 못했어요. 다시 눌러 주세요.'); }
+        b.disabled = false;
+      };
+    }
+    draw();
+  }
+
+  /* ── 결제 뒤 ── */
+  async function madeView(oid){
+    var k = null; try { var o = JSON.parse(localStorage.getItem('burum_web_order') || 'null'); if (o && o.oid === oid) k = o.key; } catch (e) {}
+    if (!k) { V.innerHTML = '<section class="cd"><p class="cv">결제를 마치셨어요. 이 브라우저에서 결제한 주문이 아니라 결과를 보여 드릴 수 없어요. 선물 번호는 고객센터(weapps.kr@gmail.com)에서 확인해 드려요.</p></section>'; return; }
+    var r = null; try { r = await rpc('burum_web_order_result', { p_oid: oid, p_key: k }); } catch (e) {}
+    if (!r || !r.ok || r.status !== 'completed') {
+      V.innerHTML = '<section class="cd"><p class="cv">' + (r && r.status === 'failed' ? '결제는 됐지만 붙이지 못했어요. 고객센터(weapps.kr@gmail.com)로 주문번호 <b>' + esc(oid) + '</b> 를 알려 주시면 바로 도와드릴게요.' : '⏳ 결제를 확인하는 중이에요. 잠시 뒤 새로 고쳐 주세요.') + '</p></section>'; return;
+    }
+    var what = P[r.sku][0] + (r.qty > 1 ? ' × ' + r.qty : '');
+    if (r.applied) {
+      V.innerHTML = '<section class="cd" style="text-align:center;align-items:center"><div style="font-size:52px">🎉</div><h2>' + esc(what) + '</h2><p class="cv">' +
+        '붙었어요' + (r.until ? ' · ' + new Date(r.until).toLocaleDateString('ko-KR') + '까지' : '') + '.' +
+        '</p><a class="bt" href="index.html" style="align-self:stretch">부름으로</a></section>'; return;
+    }
+    V.innerHTML = '<section class="gc"><div class="big">🎁</div><h2>선물이 준비됐어요</h2><div>' + esc(what) + '</div></section>' +
+      (r.fallback ? '<section class="cd"><p class="cv">받는 분 라인이 하나가 아니라 바로 붙이지 못해 <b>선물 번호</b>로 만들었어요. 아래 링크를 보내면 받는 분이 라인을 골라 받아요.</p></section>' : '') +
+      (r.asked ? '<section class="cd" style="border:2px solid #7C3AED"><h2>🛠 위브에 맡겼어요</h2><p class="cv">고객센터가 받는 분을 확인해서 <b>대신 붙여 드릴게요</b>. 받는 분께 링크를 따로 보내지 않으셔도 돼요.</p></section>' : '') +
+      '<section class="cd"><div class="code">' + esc(fmt(r.code)) + '</div><button class="bt gift" id="sh">📤 카카오톡 · 문자로 보내기</button><button class="bt g" id="cp">🔗 링크 복사</button>' +
+      '<p class="cv" style="font-size:13px">받는 분은 링크를 열고 부름(바로너) 아이디로 로그인(처음이면 가입)해서 「내 계정에 붙이기」를 누르면 돼요. 번호를 아는 사람은 누구나 받을 수 있으니 받을 분께만 보내 주세요.</p></section>';
+    $('sh').onclick = function(){ share(r.code, r.sku, r.sender); };
+    $('cp').onclick = function(){ copy(link(r.code)); };
+  }
+
+  /* ── 받기 ── */
+  async function getView(code){
+    var g = null; try { g = await rpc('burum_gift_peek', { p_code: code }); } catch (e) {}
+    if (!g || !g.ok) { V.innerHTML = '<section class="cd"><h2>🔎 ' + esc(ERR.no_gift) + '</h2>' + codeBox() + '</section>'; wireCode(); return; }
+    var what = P[g.sku][0] + (g.qty > 1 ? ' × ' + g.qty : '');
+    var head = '<section class="gc"><div class="big">🎁</div><h2>' + esc(g.sender ? g.sender + '님의 선물' : '부름 선물') + '</h2><div style="font-weight:800;font-size:17px">' + esc(what) + '</div>' + (g.message ? '<div class="msg">' + esc(g.message) + '</div>' : '') + '</section>';
+    if (g.status === 'redeemed') { V.innerHTML = head + '<section class="cd"><h2>' + (g.got ? '✅ 이미 받으셨어요' : '이미 받은 선물이에요') + '</h2></section>'; return; }
+    if (g.status !== 'paid') { V.innerHTML = head + '<section class="cd"><h2>' + esc(ERR.canceled) + '</h2></section>'; return; }
+    var s = await session();
+    if (!s) { V.innerHTML = head + '<section class="cd"><p class="cv">' + esc(P[g.sku][2]) + '</p><p class="cv">부름 · 바로너에서 쓰시는 <b>아이디 · 비밀번호로 로그인</b>하면 그 계정에 붙어요.</p><button class="bt" id="li">🔑 로그인하고 받기</button><p class="cv" style="font-size:13px">처음이시면 로그인 화면에서 가입하실 수 있어요(전화번호 · 이메일은 받지 않아요).</p></section>'; $('li').onclick = loginGo; return; }
+    var lines = [];
+    if (P[g.sku][4]) { try { lines = (await rpc('burum_gift_my_lines')) || []; } catch (e) {} }
+    if (P[g.sku][4] && !lines.length) { V.innerHTML = head + '<section class="cd"><p class="cv">' + esc(ERR.no_line) + '</p><a class="bt g" href="nureum.html">🔴 누름 라인 만들기</a></section>'; return; }
+    V.innerHTML = head + '<section class="cd"><p class="cv">' + esc(P[g.sku][2]) + '</p>' +
+      (lines.length ? '<h2>어느 라인에 붙일까요?</h2><div class="pr">' + lines.map(function(l, i){ return '<label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1.5px solid var(--line,#dde4e3);cursor:pointer"><input type="radio" name="ln" value="' + esc(l.id) + '"' + (i ? '' : ' checked') + '><span><b>🔴 ' + esc(l.name || (l.owner ? '내가 만든 라인' : '짝으로 들어간 라인')) + '</b><br><small class="cv">' + (l.until && new Date(l.until) > new Date() ? new Date(l.until).toLocaleDateString('ko-KR') + '까지' : '이용권 없음') + '</small></span></label>'; }).join('') + '</div>' : '') +
+      '<button class="bt gift" id="take">🎁 내 계정에 붙이기</button><p class="cv" style="font-size:13px">받는 계정: ' + esc(String(s.user.email || '').split('@')[0]) + '</p></section>';
+    $('take').onclick = async function(){
+      var b = this; b.disabled = true;
+      try {
+        var ln = V.querySelector('input[name=ln]:checked');
+        var r = await rpc('burum_gift_redeem', { p_code: code, p_line: ln ? ln.value : null });
+        if (!r || !r.ok) { toast(ERR[r && r.error] || '받지 못했어요.'); b.disabled = false; return; }
+        V.innerHTML = head + '<section class="cd" style="text-align:center;align-items:center"><div style="font-size:52px">🎉</div><h2>받았어요!</h2><p class="cv">' +
+          (r.kind === 'interp' ? 'AI 시간이 들어왔어요. 통역 · 위브에 쓰세요.' : r.kind === 'sos' ? '안심 긴급이 켜졌어요' : '누름 라인에 붙었어요') + (r.until ? ' · ' + new Date(r.until).toLocaleDateString('ko-KR') + '까지' : '') + '.' +
+          '</p><a class="bt" href="' + (r.kind === 'sos' ? 'sos.html' : r.kind === 'line' ? 'nureum.html' : 'index.html') + '" style="align-self:stretch">바로 가기</a></section>';
+      } catch (e) { toast(String(e.message || e)); b.disabled = false; }
+    };
+  }
+  function codeBox(){ return '<input class="t" id="cin" maxlength="20" autocapitalize="characters" placeholder="선물 번호 예: ABCD-EFGH-JKMN"><button class="bt" id="cgo">선물 열기</button>'; }
+  function wireCode(){ $('cgo').onclick = function(){ var c = $('cin').value.replace(/[^0-9A-Za-z]/g, ''); if (c.length < 12) return toast('번호 12자리를 넣어 주세요.'); location.href = link(c); }; }
+
+  if (q.get('webpaid') === '0') V.innerHTML = '<section class="cd" style="text-align:center;align-items:center"><div style="font-size:52px">😥</div><h2>결제를 마치지 못했어요</h2><p class="cv">' + esc(q.get('msg') || '다시 시도해 주세요.') + '</p><a class="bt" href="burum_gift.html" style="align-self:stretch">다시 고르기</a></section>';
+  else if (q.get('made')) madeView(q.get('made'));
+  else if (q.get('c')) getView(q.get('c'));
+  else if (q.has('got')) { V.innerHTML = '<section class="cd"><h2>🎟 선물 번호 넣기</h2>' + codeBox() + '</section>'; wireCode(); }
+  else buyView();
+})();
+</script>
+</body>
+</html>
