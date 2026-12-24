@@ -99,10 +99,14 @@ function sku(p){
 }
 function err(t){ el('err').textContent = t; el('err').style.display = t ? 'block' : 'none'; }
 function okm(t){ el('okm').textContent = t; el('okm').style.display = t ? 'block' : 'none'; }
+/* 🔔 통합 관리(weave_admin)에 「맡긴 선물」 숫자 보내기 */
+const GW = { p: 0, w: 0, b: 0 };
+function postGW(){ try { if (parent !== window) parent.postMessage({ type: 'weave_gift', src: 'bu', wait: GW.p + GW.w + GW.b }, 'https://aliascall.com'); } catch (x) {} }
 async function greq(){
   const r = await AL.sb.rpc('admin_ppo_gift_requests');
   if (r.error) { el('greq').innerHTML = '<tr><td colspan="4" class="small">' + (/admin_ppo_gift|function|PGRST202/.test(r.error.message + r.error.code) ? '부름 서버에서 ppo_14_web_gift.sql 을 Run 하면 보입니다.' : esc(r.error.message)) + '</td></tr>'; return; }
   const L = r.data || [];
+  GW.p = L.filter((g) => (g.status || 'paid') === 'paid').length; postGW();
   el('greq').innerHTML = L.length ? L.map((g) => '<tr><td>' + esc(String(g.created_at || '').slice(0, 10)) + '</td><td><b>' + esc(g.sku) + (g.qty > 1 ? ' × ' + g.qty : '') + '</b><br>' + esc(g.sender || '') + '<br><span class="small">' + esc(g.email || '') + '</span></td>' +
     '<td>' + esc(g.memo || '') + '</td><td>' + (g.voucher ? '<span class="small">' + esc(g.voucher) + '</span><br>' : '') +
     (g.status !== 'completed' ? '<span class="small">결제 ' + esc(g.status) + '</span>'
@@ -124,6 +128,7 @@ async function wreq(){
   const r = await AL.sb.rpc('admin_wafa_gift_requests');
   if (r.error) { el('wreq').innerHTML = '<tr><td colspan="4" class="small">' + (/admin_wafa_gift|function|PGRST202/.test(r.error.message + r.error.code) ? '부름 서버에서 wafa 26_wafa_web_gift.sql 을 Run 하면 보입니다.' : esc(r.error.message)) + '</td></tr>'; return; }
   const L = r.data || [];
+  GW.w = L.filter((g) => (g.status || 'paid') === 'paid').length; postGW();
   el('wreq').innerHTML = L.length ? L.map((g) => '<tr><td>' + esc(String(g.created_at || '').slice(0, 10)) + '</td><td><b>' + esc(WN[g.sku] || g.sku) + (g.qty > 1 ? ' × ' + g.qty : '') + '</b><br>' + esc(g.sender || '') + '<br><span class="small">' + esc(g.email || '') + '</span></td>' +
     '<td>' + esc(g.memo || '') + '</td><td>' + (g.code ? '<span class="small">' + esc(g.code) + '</span><br>' : '') +
     (g.status !== 'completed' ? '<span class="small">결제 ' + esc(g.status) + '</span>' : g.g_status === 'redeemed' ? '✅ 붙음' + (g.done_at ? ' (위브)' : ' (받는 분)')
@@ -143,6 +148,7 @@ async function breq(){
   const r = await AL.sb.rpc('admin_burum_gift_requests');
   if (r.error) { el('breq').innerHTML = '<tr><td colspan="4" class="small">' + (/admin_burum_gift|function|PGRST202/.test(r.error.message + r.error.code) ? '부름 서버에서 45_burum_web_gift.sql 을 Run 하면 보입니다.' : esc(r.error.message)) + '</td></tr>'; return; }
   const L = r.data || [];
+  GW.b = L.filter((g) => (g.status || 'paid') === 'paid').length; postGW();
   el('breq').innerHTML = L.length ? L.map((g) => '<tr><td>' + esc(String(g.created_at || '').slice(0, 10)) + '</td><td><b>' + esc(g.name || g.sku) + (g.qty > 1 ? ' × ' + g.qty : '') + '</b><br>' + esc(g.sender || '') + '<br><span class="small">' + esc(g.email || '') + '</span></td>' +
     '<td>' + esc(g.memo || '') + '</td><td>' + (g.code ? '<span class="small">' + esc(g.code) + '</span><br>' : '') +
     (g.status !== 'completed' ? '<span class="small">결제 ' + esc(g.status) + '</span>' : g.g_status === 'redeemed' ? '✅ 붙음' + (g.done_at ? ' (위브)' : ' (받는 분)') : !g.code ? '✅ 바로 붙음'
