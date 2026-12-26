@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>중고폰 부활 가입 통계</title>
+<!-- 🌱 2026-12-27 중고폰 부활(wafa.kr/up · rephone.kr) 가입 통계 — 부름 서버
+     wafa/sql/27_upr.sql(가입 기록) · wafa/sql/30_upr_admin.sql(admin_upr_stats) · 이름 · 아이디 · 번호는 보이지 않음(숫자만) -->
+<script src="alias_config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="alias_common.js"></script>
+<style>
+:root{ --bg:#F4F6F5; --card:#fff; --ink:#15211F; --soft:#5A6966; --line:#DCE4E2; --acc:#15803D; --acc2:#CA8A04; --bad:#B4412F; }
+*{ box-sizing:border-box; } [hidden]{ display:none !important; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size:14px; }
+header{ background:var(--acc); color:#fff; padding:12px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+header h1{ margin:0; font-size:17px; } header .who{ margin-left:auto; font-size:12.5px; opacity:.85; }
+header button, header input, header select{ background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:6px 10px; font-size:12.5px; color-scheme:dark; }
+main{ max-width:1200px; margin:0 auto; padding:14px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.card .k{ font-size:12px; color:var(--soft); } .card .v{ font-size:24px; font-weight:800; margin:2px 0; } .card .s{ font-size:12px; color:var(--soft); }
+h2{ font-size:15px; margin:18px 0 8px; }
+.grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+.tbl{ overflow:auto; background:#fff; border:1px solid var(--line); border-radius:12px; max-height:520px; }
+table{ border-collapse:collapse; width:100%; } th,td{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; } th{ background:#E6F2F1; font-size:12.5px; position:sticky; top:0; }
+td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.barc{ display:inline-block; height:10px; border-radius:5px; background:var(--acc); vertical-align:middle; margin-right:6px; }
+.chart{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; overflow-x:auto; }
+.small{ font-size:12px; color:var(--soft); }
+.err{ display:none; background:#FBEAE6; color:var(--bad); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+#login{ position:fixed; inset:0; background:rgba(21,33,31,.55); display:none; align-items:center; justify-content:center; z-index:10; }
+#login .box{ background:#fff; border-radius:16px; padding:22px; width:min(360px,92vw); display:flex; flex-direction:column; gap:10px; }
+#login button{ background:var(--acc); color:#fff; border:none; border-radius:8px; padding:11px; font-weight:800; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><b style="font-size:17px">🌱 중고폰 부활 가입 통계</b><div class="small">부름 관리자 계정으로 로그인해 주세요.</div><button type="button" id="lGo">로그인</button></div></div>
+<header><h1>🌱 중고폰 부활 가입 통계</h1>
+  <select id="rng"><option value="7">최근 7일</option><option value="30" selected>최근 30일</option><option value="90">최근 90일</option><option value="365">최근 1년</option></select>
+  <button type="button" id="go">새로고침</button>
+  <span class="who" id="who"></span><button type="button" id="logout">로그아웃</button></header>
+<main>
+<div class="err" id="err"></div>
+<div class="cards" id="now"></div>
+<h2>📅 하루별 가입 <span class="small" id="rngTxt"></span></h2>
+<div class="chart" id="chart"></div>
+<div class="grid2">
+  <div><h2>🌍 나라별</h2><div class="tbl"><table><thead><tr><th>나라</th><th>국가코드</th><th>전체</th><th>기간 안</th></tr></thead><tbody id="cty"></tbody></table></div></div>
+  <div><h2>🗣 고른 언어</h2><div class="tbl"><table><thead><tr><th>언어</th><th>가입</th></tr></thead><tbody id="lang"></tbody></table></div>
+    <h2>📋 하루별 표</h2><div class="tbl" style="max-height:340px"><table><thead><tr><th>날짜</th><th>가입</th></tr></thead><tbody id="daily"></tbody></table></div></div>
+</div>
+<p class="small" style="margin-top:16px">· <b>가입</b>은 중고폰 부활에서 처음 나라를 고른 계정 수입니다(와파 계정과 같은 계정). · <b>번호 받음</b>은 그중 와파 번호를 하나 이상 가진 분입니다. · 이름 · 아이디 · 번호는 보이지 않고 숫자만 셉니다. · 공개 화면(# 지구 살리기)의 숫자와 같은 기록입니다.</p>
+</main>
+<script>
+const el = (i) => document.getElementById(i);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n) => Number(n || 0).toLocaleString('ko-KR');
+const err = (m) => { el('err').textContent = m || ''; el('err').style.display = m ? 'block' : 'none'; };
+const flag = (iso) => String(iso || '').replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
+const cname = (iso) => { try { return new Intl.DisplayNames(['ko'], { type: 'region' }).of(iso); } catch (e) { return iso; } };
+const LANGN = { ko: '한국어', en: 'English', ja: '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', ru: 'Русский', ar: 'العربية', hi: 'हिन्दी', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia', it: 'Italiano', '?': '알 수 없음' };
+function bar(v, max) { return '<span class="barc" style="width:' + Math.max(2, Math.round(80 * (v || 0) / (max || 1))) + 'px"></span>'; }
+function chart(d) {
+  if (!d.length) { el('chart').innerHTML = '<span class="small">기록이 없습니다.</span>'; return; }
+  const W = Math.max(el('chart').clientWidth - 26, d.length * 14, 320), H = 190, max = Math.max(1, ...d.map((x) => x.n)), bw = (W - 40) / d.length;
+  let s = '<svg width="' + W + '" height="' + (H + 30) + '" role="img" aria-label="하루별 가입"><line x1="30" y1="' + H + '" x2="' + W + '" y2="' + H + '" stroke="#DCE4E2"/><text x="0" y="14" font-size="11" fill="#5A6966">' + max + '</text>';
+  d.forEach((x, i) => {
+    const h = Math.round((H - 20) * x.n / max), X = 34 + i * bw;
+    s += '<rect x="' + X.toFixed(1) + '" y="' + (H - h) + '" width="' + Math.max(2, bw - 4).toFixed(1) + '" height="' + h + '" rx="3" fill="#15803D"><title>' + x.day + ' 가입 ' + x.n + '</title></rect>';
+    if (x.n && bw > 12) s += '<text x="' + (X + (bw - 4) / 2).toFixed(1) + '" y="' + (H - h - 4) + '" font-size="10.5" text-anchor="middle" fill="#15211F">' + x.n + '</text>';
+    if (i % Math.max(1, Math.ceil(d.length * 46 / W)) === 0 || i === d.length - 1) s += '<text x="' + (X + (bw - 4) / 2).toFixed(1) + '" y="' + (H + 16) + '" font-size="10.5" text-anchor="middle" fill="#5A6966">' + x.day.slice(5).replace('-', '/') + '</text>';
+  });
+  el('chart').innerHTML = s + '</svg>';
+}
+async function load() {
+  err(''); const days = +el('rng').value;
+  const q = await AL.sb.rpc('admin_upr_stats', { p_days: days });
+  if (q.error) return err(/not_admin/.test(q.error.message) ? '관리자 계정이 아닙니다.' : /admin_upr_stats/.test(q.error.message) ? '아직 SQL(wafa/sql/30_upr_admin.sql)을 실행하지 않았습니다.' : q.error.message);
+  const D = q.data || {}, N = D.now || {};
+  const daily = D.daily || []; el('rngTxt').textContent = daily.length ? daily[0].day + ' ~ ' + daily[daily.length - 1].day : '';
+  el('now').innerHTML = [['오늘 가입', N.today, '명'], ['어제', N.yesterday, '명'], ['최근 7일', N.d7, '명'], ['최근 30일', N.d30, '명'], ['지금까지', D.total, '명'], ['번호 받음', D.with_number, '명'], ['함께하는 나라', D.countries, '곳']]
+    .map((x) => '<div class="card"><div class="k">' + x[0] + '</div><div class="v">' + num(x[1]) + '<small style="font-size:13px"> ' + x[2] + '</small></div></div>').join('');
+  chart(daily);
+  const C = D.by_country || [], mc = Math.max(1, ...C.map((x) => x.n));
+  el('cty').innerHTML = C.map((x) => '<tr><td>' + flag(x.iso) + ' ' + esc(cname(x.iso)) + '</td><td>✱' + esc(x.dial) + '</td><td class="n">' + bar(x.n, mc) + num(x.n) + '</td><td class="n">' + num(x.recent) + '</td></tr>').join('') || '<tr><td colspan="4" class="small">아직 없습니다.</td></tr>';
+  const L = D.by_lang || [], ml = Math.max(1, ...L.map((x) => x.n));
+  el('lang').innerHTML = L.map((x) => '<tr><td>' + esc(LANGN[x.lang] || x.lang) + '</td><td class="n">' + bar(x.n, ml) + num(x.n) + '</td></tr>').join('') || '<tr><td colspan="2" class="small">아직 없습니다.</td></tr>';
+  el('daily').innerHTML = daily.slice().reverse().map((x) => '<tr><td>' + x.day + '</td><td class="n">' + num(x.n) + '</td></tr>').join('');
+}
+el('rng').onchange = load; el('go').onclick = load;
+el('lGo').onclick = () => { location.href = 'alias_auth.html?next=' + encodeURIComponent('alias_upr_admin.html'); };
+el('logout').onclick = async () => { await AL.sb.auth.signOut(); location.reload(); };
+(async function(){
+  if (!window.AL || !AL.sb) return err('alias_common.js 를 읽지 못했습니다.');
+  const { data: { session } } = await AL.sb.auth.getSession();
+  if (!session) { el('login').style.display = 'flex'; return; }
+  el('who').textContent = session.user.email ? session.user.email.split('@')[0] : ''; load();
+})();
+</script>
+</body>
+</html>
