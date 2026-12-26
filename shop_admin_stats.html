@@ -62,7 +62,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const num = (n) => Number(n || 0).toLocaleString('ko-KR');
 const err = (m) => { el('err').textContent = m || ''; el('err').style.display = m ? 'block' : 'none'; };
 const kday = (o) => { const d = new Date(Date.now() + 9 * 3600e3 - (o || 0) * 864e5); return d.toISOString().slice(0, 10); };
-const APPN = { ppo: '폰플러스원', wafa: '와파', burum: '부름', nureum: '누름', garim: '가림콜', dangol: '단골창구', dangolbang: '단골방', dantok: '단톡방', baroka: '바로카', baronu: '바로너', kfortune: '한국전통운세', askdosa: '도사님께 물어봐', cheotsojeol: '첫소절' };
+const APPN = { ppo: '폰플러스원', wafa: '와파', upr: '중고폰 부활', burum: '부름', nureum: '누름', garim: '가림콜', dangol: '단골창구', dangolbang: '단골방', dantok: '단톡방', baroka: '바로카', baronu: '바로너', kfortune: '한국전통운세', askdosa: '도사님께 물어봐', cheotsojeol: '첫소절' };
 const PAGE = (p) => p === 'home' ? '🏠 첫 화면' : p === 'gift' ? '🎁 선물하기 모음' : p === 'guides' ? '📖 사용설명서 모음' :
   (APPN[p] ? '📱 ' + APPN[p] : (APPN[p.split('-')[0]] ? '📦 ' + APPN[p.split('-')[0]] + ' · ' + p.split('-').slice(1).join('-') : p));
 const LAB = { web: '🌐 웹에서 사기', gift: '🎁 선물', share: '📤 보내기', store: '⬇️ 스토어', guide: '📖 설명서', install: '📲 아이콘 만들기', link: '🔗 다른 링크' };
