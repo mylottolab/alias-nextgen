@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>위브 전용 070 신청</title>
+<!-- 📞 2026-12-28 위브 「내 전용 070」 신청 처리 — 부름 서버 · wafa/sql/41_weve_line_req.sql -->
+<script src="alias_config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="alias_common.js"></script>
+<style>
+:root{ --bg:#F4F6F5; --card:#fff; --ink:#15211F; --soft:#5A6966; --line:#DCE4E2; --acc:#0E7067; --acc2:#CA8A04; --bad:#B4412F; }
+*{ box-sizing:border-box; } [hidden]{ display:none !important; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size:14px; }
+header{ background:var(--acc); color:#fff; padding:12px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+header h1{ margin:0; font-size:17px; } header .who{ margin-left:auto; font-size:12.5px; opacity:.85; }
+header button, header input, header select{ background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:6px 10px; font-size:12.5px; color-scheme:dark; }
+main{ max-width:1200px; margin:0 auto; padding:14px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.card .k{ font-size:12px; color:var(--soft); } .card .v{ font-size:24px; font-weight:800; margin:2px 0; } .card .s{ font-size:12px; color:var(--soft); }
+h2{ font-size:15px; margin:18px 0 8px; }
+.grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+.tbl{ overflow:auto; background:#fff; border:1px solid var(--line); border-radius:12px; max-height:520px; }
+table{ border-collapse:collapse; width:100%; } th,td{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; } th{ background:#E6F2F1; font-size:12.5px; position:sticky; top:0; }
+td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.barc{ display:inline-block; height:10px; border-radius:5px; background:var(--acc); vertical-align:middle; margin-right:6px; }
+.chart{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; overflow-x:auto; }
+.small{ font-size:12px; color:var(--soft); }
+.err{ display:none; background:#FBEAE6; color:var(--bad); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+#login{ position:fixed; inset:0; background:rgba(21,33,31,.55); display:none; align-items:center; justify-content:center; z-index:10; }
+#login .box{ background:#fff; border-radius:16px; padding:22px; width:min(360px,92vw); display:flex; flex-direction:column; gap:10px; }
+#login button{ background:var(--acc); color:#fff; border:none; border-radius:8px; padding:11px; font-weight:800; cursor:pointer; }
+.req{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; display:flex; flex-direction:column; gap:6px; }
+.req .top{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .req b{ font-size:15px; }
+.pill{ font-size:12px; font-weight:800; border-radius:99px; padding:2px 9px; background:#E6F2F1; color:var(--acc); } .pill.w{ background:#FEF3C7; color:#92400E; } .pill.no{ background:#FBEAE6; color:var(--bad); }
+.req input{ border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; } .row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.req button{ border:none; border-radius:8px; padding:8px 12px; font-weight:800; cursor:pointer; background:var(--acc); color:#fff; } .req button.g{ background:#EEF2F1; color:var(--ink); }
+.steps{ background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; padding:10px 14px; font-size:13.5px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><b style="font-size:17px">📞 위브 전용 070 신청</b><div class="small">부름 관리자 계정으로 로그인해 주세요.</div><button type="button" id="lGo">로그인</button></div></div>
+<header><h1>📞 위브 전용 070 신청</h1>
+  <label style="font-size:12.5px"><input type="checkbox" id="all"> 지난 것 모두</label>
+  <button type="button" id="go">새로고침</button>
+  <span class="who" id="who"></span><button type="button" id="logout">로그아웃</button></header>
+<main>
+<div class="err" id="err"></div>
+<div class="steps"><b>번호 열어 주는 순서</b><br>
+① 한국AI통신 콘솔(platform.koreaaitel.com) → 내 번호 → <b>번호 받기</b>로 070을 하나 받습니다.<br>
+② 그 번호 → 수신 통화 → 받는 방식 <b>SIP</b> → 엔드포인트 <b>「위브 오픈AI」</b> → 저장 (통화 녹음은 끔).<br>
+③ 아래 신청 칸에 그 번호를 넣고 <b>[연결]</b>을 누릅니다. 첫 달 사용료가 손님 AI 시간에서 빠지고, 손님에게 알림이 갑니다.<br>
+<span class="small">손님 AI 시간이 사용료보다 적으면 연결되지 않습니다(손님이 채운 뒤 다시). 번호는 받은 날부터 한 달마다 자동으로 사용료를 뺍니다.</span></div>
+<div id="list"></div>
+</main>
+<script>
+const el = (i) => document.getElementById(i);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const err = (m) => { el('err').textContent = m || ''; el('err').style.display = m ? 'block' : 'none'; };
+const pn = (n) => String(n || '').replace(/^(070)(\d{4})(\d{4})$/, '$1-$2-$3');
+const ST = { wait: ['기다림', 'w'], done: ['연결함', ''], no: ['어려움', 'no'], cancel: ['손님 취소', 'no'] };
+const APPN = { wafa: '와파', up: '중고폰 부활', burum: '부름', www: '부름', ppo: '폰플러스원', phoneplusone: '폰플러스원' };
+const EM = { bad_number: '070으로 시작하는 11자리 번호를 넣어 주세요.', not_wait: '이미 처리된 신청입니다.', shared_line: '위브 대표 번호는 손님에게 줄 수 없습니다.', taken: '이미 다른 분이 쓰는 번호입니다.', no_balance: '손님 AI 시간이 첫 달 사용료보다 적어 연결하지 않았습니다.' };
+async function load() {
+  err('');
+  const q = await AL.sb.rpc('admin_weve_line_list', { p_all: el('all').checked });
+  if (q.error) return err(/not_admin/.test(q.error.message) ? '관리자 계정이 아닙니다.' : /admin_weve_line_list/.test(q.error.message) ? '아직 SQL(wafa/sql/41_weve_line_req.sql)을 실행하지 않았습니다.' : q.error.message);
+  const L = q.data || [];
+  el('list').innerHTML = L.length ? L.map((r) => {
+    const s = ST[r.status] || [r.status, ''], at = new Date(r.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    let h = '<div class="req"><div class="top"><span class="pill ' + s[1] + '">' + s[0] + '</span><b>' + esc(r.who) + '</b><span class="small">#' + r.id + ' · ' + at + ' · ' + esc(APPN[r.app] || r.app || '') + ' · 남은 AI ' + r.ai_min + '분</span></div>';
+    if (r.note) h += '<div>💬 ' + esc(r.note) + '</div>';
+    if (r.has_line && r.status === 'wait') h += '<div class="small">이미 번호가 있음: ' + esc(pn(r.has_line)) + '</div>';
+    if (r.status === 'done') h += '<div>📞 ' + esc(pn(r.line)) + '</div>';
+    if (r.status === 'no' && r.admin_note) h += '<div class="small">사유: ' + esc(r.admin_note) + '</div>';
+    if (r.status === 'wait') h += '<div class="row"><input id="n' + r.id + '" inputmode="tel" placeholder="070-0000-0000" maxlength="13"><button type="button" data-go="' + r.id + '">연결</button>' +
+      '<button type="button" class="g" data-no="' + r.id + '">어려움 알리기</button></div><div class="small" id="m' + r.id + '"></div>';
+    return h + '</div>';
+  }).join('') : '<p class="small">기다리는 신청이 없습니다.</p>';
+  document.querySelectorAll('[data-go]').forEach((b) => b.onclick = async () => {
+    const id = +b.dataset.go, n = el('n' + id).value; b.disabled = true;
+    const r = await AL.sb.rpc('admin_weve_line_assign', { p_id: id, p_number: n });
+    if (r.error || !r.data || !r.data.ok) { b.disabled = false; el('m' + id).textContent = (r.error && r.error.message) || EM[r.data && r.data.error] || '연결하지 못했습니다.'; return; }
+    load();
+  });
+  document.querySelectorAll('[data-no]').forEach((b) => b.onclick = async () => {
+    const id = +b.dataset.no, box = el('m' + id);
+    if (!box.querySelector('input')) { box.innerHTML = '<div class="row"><input id="w' + id + '" maxlength="200" placeholder="손님에게 보낼 사유 (예: 지금은 번호가 모자라요. 며칠 뒤 다시 신청해 주세요)" style="flex:1;min-width:240px"><button type="button" id="ws' + id + '">보내기</button></div>';
+      el('ws' + id).onclick = async () => { const r = await AL.sb.rpc('admin_weve_line_no', { p_id: id, p_note: el('w' + id).value }); if (r.error) box.textContent = r.error.message; else load(); }; }
+  });
+}
+el('all').onchange = load; el('go').onclick = load;
+el('lGo').onclick = () => { location.href = 'alias_auth.html?next=' + encodeURIComponent('weve_line_admin.html'); };
+el('logout').onclick = async () => { await AL.sb.auth.signOut(); location.reload(); };
+(async function(){
+  if (!window.AL || !AL.sb) return err('alias_common.js 를 읽지 못했습니다.');
+  const { data: { session } } = await AL.sb.auth.getSession();
+  if (!session) { el('login').style.display = 'flex'; return; }
+  el('who').textContent = session.user.email ? session.user.email.split('@')[0] : ''; load();
+})();
+</script>
+</body>
+</html>
