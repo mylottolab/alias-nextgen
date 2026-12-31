@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DJ 위브 · 위브 라디오 현황</title>
+<!-- 🎵📻 2027-01-01 DJ 위브 · 위브 라디오 현황 — 부름 서버 · wafa/sql/59_admin_dj_radio.sql(dj_admin_stats) · 숫자만(이름 · 아이디 없음) -->
+<script src="alias_config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="alias_common.js"></script>
+<style>
+:root{ --bg:#F4F6F5; --card:#fff; --ink:#15211F; --soft:#5A6966; --line:#DCE4E2; --acc:#6D28D9; --acc2:#CA8A04; --bad:#B4412F; }
+*{ box-sizing:border-box; } [hidden]{ display:none !important; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size:14px; }
+header{ background:var(--acc); color:#fff; padding:12px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+header h1{ margin:0; font-size:17px; } header .who{ margin-left:auto; font-size:12.5px; opacity:.85; }
+header button, header input, header select{ background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:6px 10px; font-size:12.5px; color-scheme:dark; }
+main{ max-width:1200px; margin:0 auto; padding:14px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.card .k{ font-size:12px; color:var(--soft); } .card .v{ font-size:24px; font-weight:800; margin:2px 0; } .card .s{ font-size:12px; color:var(--soft); }
+h2{ font-size:15px; margin:18px 0 8px; }
+.grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+.tbl{ overflow:auto; background:#fff; border:1px solid var(--line); border-radius:12px; max-height:520px; }
+table{ border-collapse:collapse; width:100%; } th,td{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; } th{ background:#EFEAFB; font-size:12.5px; position:sticky; top:0; }
+td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.barc{ display:inline-block; height:10px; border-radius:5px; background:var(--acc); vertical-align:middle; margin-right:6px; }
+.chart{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; overflow-x:auto; }
+.small{ font-size:12px; color:var(--soft); }
+.err{ display:none; background:#FBEAE6; color:var(--bad); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+#login{ position:fixed; inset:0; background:rgba(21,33,31,.55); display:none; align-items:center; justify-content:center; z-index:10; }
+#login .box{ background:#fff; border-radius:16px; padding:22px; width:min(360px,92vw); display:flex; flex-direction:column; gap:10px; }
+#login button{ background:var(--acc); color:#fff; border:none; border-radius:8px; padding:11px; font-weight:800; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><b style="font-size:17px">🎵📻 DJ 위브 · 위브 라디오 현황</b><div class="small">부름 관리자 계정으로 로그인해 주세요.</div><button type="button" id="lGo">로그인</button></div></div>
+<header><h1>🎵📻 DJ 위브 · 위브 라디오 현황</h1>
+  <button type="button" id="go">새로고침</button>
+  <a href="https://wafa.kr/radio/admin.html" target="_blank" rel="noopener" style="color:#fff;font-size:12.5px">💰 라디오 정산 · 별 환불 ↗</a>
+  <span class="who" id="who"></span><button type="button" id="logout">로그아웃</button></header>
+<main>
+<div class="err" id="err"></div>
+<h2>🎵 DJ 위브</h2><div class="cards" id="dj"></div>
+<h2>📻 위브 라디오</h2><div class="cards" id="radio"></div>
+<h2>⭐ 응원 별 · 💰 적립금 · 정산 (최근 30일)</h2><div class="cards" id="money"></div>
+<div class="grid2">
+  <div><h2>🚪 방 종류별</h2><div class="tbl"><table><thead><tr><th>종류</th><th>전체</th><th>최근 7일 활동</th></tr></thead><tbody id="rooms"></tbody></table></div></div>
+  <div><h2>💳 최근 30일 판매 (심사 · 관리자 부여 · 적립금 교환 제외)</h2><div class="tbl"><table><thead><tr><th>상품</th><th>결제</th><th>건수</th><th>금액(원)</th></tr></thead><tbody id="sales"></tbody></table></div></div>
+</div>
+<p class="small" style="margin-top:16px">· 날짜별 · 앱별 매출은 「💰 매출 → 앱별 매출 센터」에서 DJ 위브 · 위브 라디오로 볼 수 있어요. · 금액은 상품 값(원) 기준이며, PayPal 결제도 원화 상품 값으로 셉니다. · <b>노래 검색</b>은 유튜브 하루 사용량(새 검색 기준)을 볼 때 씁니다.</p>
+</main>
+<script>
+const el = (i) => document.getElementById(i);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n) => Number(n || 0).toLocaleString('ko-KR');
+const err = (m) => { el('err').textContent = m || ''; el('err').style.display = m ? 'block' : 'none'; };
+const MODE = { me: '🎧 내 전용 DJ', group: '👨‍👩‍👧 가족 · 소모임', cafe: '☕ 음악다방', onair: '📻 신청곡 방송', station: '📡 라디오 방송국' };
+const STORE = { google: '구글', apple: '애플', web: '웹 카드', paypal: 'PayPal' };
+const SKU = { dj_pass_250: 'DJ 1년 · AI 250', dj_pass_600: 'DJ 1년 · AI 600', dj_pass_1000: 'DJ 1년 · AI 1,000', dj_pass_2000: 'DJ 1년 · AI 2,000', dj_ai_300: 'AI 보충 300', dj_ai_500: 'AI 보충 500', dj_ai_1000: 'AI 보충 1,000',
+  radio_open: '방송국 개설', radio_1m: '라디오 1개월', radio_12m: '라디오 12개월', radio_tracks_10: '내 곡 10곡', radio_tracks_50: '내 곡 50곡', radio_tracks_100: '내 곡 100곡',
+  radio_star_10: '응원 별 10', radio_star_50: '응원 별 50', radio_star_100: '응원 별 100', radio_star_500: '응원 별 500' };
+const card = (k, v, u, s) => '<div class="card"><div class="k">' + k + '</div><div class="v">' + num(v) + '<small style="font-size:13px"> ' + u + '</small></div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>';
+async function load() {
+  err('');
+  const q = await AL.sb.rpc('dj_admin_stats');
+  if (q.error) return err(/not_admin/.test(q.error.message) ? '관리자 계정이 아닙니다.' : /dj_admin_stats/.test(q.error.message) ? '아직 SQL(wafa/sql/59_admin_dj_radio.sql)을 실행하지 않았습니다.' : q.error.message);
+  const D = q.data || {}, R = D.rooms || {}, A = D.rooms_active7 || {}, S = D.stars || {}, C = D.credit || {}, P = D.payouts || {}, Q = D.searches_today || {};
+  const sum = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), DJM = ['me', 'group', 'cafe', 'onair'];
+  const sales = D.sales30 || [], sk = (pre) => sales.filter((x) => (pre === 'radio') === /^radio/.test(x.sku)).reduce((a, x) => a + x.krw, 0);
+  el('dj').innerHTML = card('이용권 쓰는 개설자', D.dj_plans, '명') + card('방 전체', sum(R, DJM), '개') + card('최근 7일 활동한 방', sum(A, DJM), '개') + card('최근 7일 새 방', D.rooms_new7, '개', '라디오 방송국 포함') +
+    card('오늘 노래 검색', Q.all, '번', '새 검색 ' + num(Q.new) + '번 (유튜브 하루 100번 기준)') + card('최근 30일 판매', sk('dj'), '원');
+  el('radio').innerHTML = card('라디오 이용권 쓰는 진행자', D.radio_plans, '명') + card('방송국', D.stations, '곳') + card('지금 생방송', D.stations_live, '곳') + card('최근 30일 판매', sk('radio'), '원', '개설 · 이용권 · 내 곡 · 응원 별');
+  el('money').innerHTML = card('팔린 별', S.sold30, '개') + card('라디오로 보낸 별', S.radio_sent30, '개') + card('DJ로 보낸 별', S.dj_sent30, '개') + card('아직 안 보낸 별', S.unsent, '개', '청취자 지갑에 남은 별 전체') +
+    card('DJ 적립금 남은 금액', C.outstanding, '원', num(C.hosts) + '명 · 이용권으로만 바꿈') + card('적립금으로 바꾼 금액', C.used30, '원') + card('라디오 정산 대기', P.pending, '원', num(P.pending_n) + '건');
+  el('rooms').innerHTML = Object.keys(MODE).map((m) => '<tr><td>' + MODE[m] + '</td><td class="n">' + num(R[m]) + '</td><td class="n">' + num(A[m]) + '</td></tr>').join('');
+  el('sales').innerHTML = sales.map((x) => '<tr><td>' + esc(SKU[x.sku] || x.sku) + '</td><td>' + esc(STORE[x.store] || x.store) + '</td><td class="n">' + num(x.n) + '</td><td class="n">' + num(x.krw) + '</td></tr>').join('') || '<tr><td colspan="4" class="small">아직 없습니다.</td></tr>';
+}
+el('go').onclick = load;
+el('lGo').onclick = () => { location.href = 'alias_auth.html?next=' + encodeURIComponent('dj_radio_admin.html'); };
+el('logout').onclick = async () => { await AL.sb.auth.signOut(); location.reload(); };
+(async function(){
+  if (!window.AL || !AL.sb) return err('alias_common.js 를 읽지 못했습니다.');
+  const { data: { session } } = await AL.sb.auth.getSession();
+  if (!session) { el('login').style.display = 'flex'; return; }
+  el('who').textContent = session.user.email ? session.user.email.split('@')[0] : ''; load();
+})();
+</script>
+</body>
+</html>
